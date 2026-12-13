@@ -2,6 +2,7 @@ package ui
 
 import (
 	"errors"
+	"slices"
 	"time"
 
 	"github.com/diamondburned/gotk4-adwaita/pkg/adw"
@@ -95,6 +96,7 @@ func (w *Window) banksPage() gtk.Widgetter {
 			for _, a := range banks {
 				names = append(names, a.Name)
 			}
+			slices.SortFunc(names, polish)
 			drop.SetModel(gtk.NewStringList(names))
 			drop.SetSensitive(true)
 		})
