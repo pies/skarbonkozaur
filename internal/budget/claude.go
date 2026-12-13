@@ -56,10 +56,12 @@ type Idea struct {
 	Name, What string
 	Sure       bool
 	Options    []logic.Category
+	Source     string // "claude", or "map" when only the map was asked
+	Web        string // what a web search found
 }
 
 func (b *Budget) ideas(about string) (map[string]Idea, error) {
-	rows, err := b.db.Query("SELECT subject, name, what, sure, options FROM idea WHERE about = ?", about)
+	rows, err := b.db.Query("SELECT subject, name, what, sure, options, source, web FROM idea WHERE about = ?", about)
 	if err != nil {
 		return nil, err
 	}
@@ -68,7 +70,7 @@ func (b *Budget) ideas(about string) (map[string]Idea, error) {
 	for rows.Next() {
 		var subject, options string
 		var i Idea
-		if err := rows.Scan(&subject, &i.Name, &i.What, &i.Sure, &options); err != nil {
+		if err := rows.Scan(&subject, &i.Name, &i.What, &i.Sure, &options, &i.Source, &i.Web); err != nil {
 			return nil, err
 		}
 		for _, o := range strings.Split(options, "\n") {
@@ -133,6 +135,10 @@ func (b *Budget) sureIdeas(about string, alsoUnsure bool) (map[string]logic.Cate
 }
 
 func (b *Budget) saveIdeas(about string, subjects []string, things []ai.Unknown, ideas []*ai.Idea) error {
+	return b.saveIdeasFrom("claude", about, subjects, things, ideas)
+}
+
+func (b *Budget) saveIdeasFrom(source, about string, subjects []string, things []ai.Unknown, ideas []*ai.Idea) error {
 	tx, err := b.db.Begin()
 	if err != nil {
 		return err
@@ -153,8 +159,8 @@ func (b *Budget) saveIdeas(about string, subjects []string, things []ai.Unknown,
 		for _, c := range i.Options {
 			options = append(options, string(c))
 		}
-		if _, err := tx.Exec("INSERT OR REPLACE INTO idea(about, subject, name, what, sure, options, at) VALUES(?, ?, ?, ?, ?, ?, ?)",
-			about, subject, name, i.What, i.Sure, strings.Join(options, "\n"), now); err != nil {
+		if _, err := tx.Exec("INSERT OR REPLACE INTO idea(about, subject, name, what, sure, options, at, source, web) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)",
+			about, subject, name, i.What, i.Sure, strings.Join(options, "\n"), now, source, things[k].Web); err != nil {
 			return err
 		}
 	}

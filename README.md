@@ -36,13 +36,20 @@ app: put its client certificate as `leclerc.pem`, and the server's certificates 
 `~/.local/share/skarbonkozaur`. Allegro has no login for apps: sign in on allegro.pl in Firefox, and the app reads
 the session from there.
 
-With a Claude API key (Ustawienia → Claude), Claude says what unknown products on receipts and unknown payees are,
-and picks their categories, and names bank accounts. It is asked after each fetch, about new things only, or from
-"Zapytaj Claude'a" on a payee in Do posortowania. Only names are sent: no amounts, dates, account numbers or transfer
-titles.
+Businesses the app doesn't know are recognised by themselves, before they reach Do posortowania. The name and town
+are read from the payment and looked up among the businesses of Poland from OpenStreetMap, near where it was paid.
+The list of businesses is downloaded once a month (about 15 MB, made by `cmd/places` and the Places GitHub Action) and
+searched on the computer, so nothing is sent. Map data © OpenStreetMap contributors, under the ODbL.
+
+With a Claude API key (Ustawienia → Claude), Claude also searches the web for those businesses, says what they and
+unknown products on receipts are, and picks their categories, making a new one when none fits. It names bank
+accounts too. It is asked after each fetch, about new things only, or from "Zapytaj Claude'a" on a payee in Do
+posortowania. Only names, towns and card merchant codes are sent: no amounts, dates, account numbers, transfer titles or
+people's names.
 
 From the command line:
 
     skarbonkozaur fetch              # fetch from the banks, shops and mail, and exit
     skarbonkozaur receipt photo.jpg  # read a receipt from a photo and exit
+    skarbonkozaur recognise          # recognise the businesses waiting to be sorted out, and exit
     skarbonkozaur import file.csv    # import a statement and exit

@@ -36,6 +36,20 @@ func main() {
 		}
 		return
 	}
+	// "skarbonkozaur recognise": recognise the businesses waiting to be sorted out (map, Claude) and exit.
+	if len(os.Args) > 1 && os.Args[1] == "recognise" {
+		b, err := budget.Open(dir, budget.Keyring{})
+		if err != nil {
+			fail(err)
+		}
+		defer b.Close()
+		n, err := b.Recognise()
+		fmt.Printf("%d businesses recognised\n", n)
+		if err != nil {
+			fail(err)
+		}
+		return
+	}
 	// "skarbonkozaur import file.csv": import a bank statement and exit.
 	if len(os.Args) > 2 && os.Args[1] == "import" {
 		b, err := budget.Open(dir, budget.Keyring{})

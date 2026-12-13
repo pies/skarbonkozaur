@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"skarbonkozaur/internal/ai"
+	"skarbonkozaur/internal/places"
 	"skarbonkozaur/internal/bank"
 	"skarbonkozaur/internal/logic"
 	"skarbonkozaur/internal/receipt"
@@ -24,7 +25,8 @@ const SortVersion = 1
 
 // Budget is the household's money: everything the app knows and does.
 type Budget struct {
-	db *sql.DB
+	db  *sql.DB
+	dir string // the data dir; "" in tests
 	// adding: one at a time, since two banks are fetched at once and each payment is compared with the saved ones.
 	adding sync.Mutex
 	// Changed is called after anything shown may have changed (set by the UI).
@@ -34,6 +36,8 @@ type Budget struct {
 	ShopSender receipt.Sender
 	// Brain answers instead of Claude, in tests.
 	Brain ai.Brain
+	// Places are the businesses on the map, loaded when first needed; tests give their own.
+	Places *places.Index
 
 	syncMu  sync.Mutex
 	syncing map[string]*SyncProgress
@@ -78,7 +82,7 @@ func Open(dir string, secrets Secrets) (*Budget, error) {
 	if err != nil {
 		return nil, err
 	}
-	b := &Budget{db: db, Secrets: secrets, syncing: map[string]*SyncProgress{}}
+	b := &Budget{db: db, dir: dir, Secrets: secrets, syncing: map[string]*SyncProgress{}}
 	return b, nil
 }
 

@@ -5,12 +5,16 @@ Running list of requested work. Requests that come in while another task is in p
 ## In progress
 
 ## To do
+- Income is shown double in stats: some transfers between own accounts are counted as income.
 - Not ported yet from Clever Budget: places (OSM), importing the phone app's data, renaming products on receipts.
-- Try Claude with a real API key (ideas for products and payees, account names).
+- Try Claude with a real API key (ideas for products and payees, web search, account names).
+- Publish the first places-pl.tsv.gz: push, then run the Places action once (until then the map has no data).
 - Try the shop logins for real: Lidl Plus, Moja Biedronka and Kaufland (the reply comes back through their apps'
   addresses), E.Leclerc and Allegro.
 
 ## Done
+- Businesses are recognised by themselves before sort-out: name and town from the payment, OpenStreetMap's businesses
+  (downloaded monthly, searched offline), and Claude with web search, which may make a new category.
 - Claude: says what unknown products and payees are and picks categories (after each fetch, or on request in
   sort-out), and names bank accounts. Key and model in settings.
 - Analiza: spending over any day, month or year, by category, seller or account, with saved views and drill-down.

@@ -68,6 +68,7 @@ var (
 	pkoColumns  = regexp.MustCompile(`^(.{25})(.{13})[A-Z]{3} PAYMENT$`)
 	pkoGlued    = regexp.MustCompile(`^(.+?)(?:[A-Z]{2})? CARD-PAYMENT(?:-RETURN)?$`)
 	mbankCard   = regexp.MustCompile(`(?i)^(.+?)\s+(?:BLIK\s+)?(?:ZAKUP (?:PRZY U[ŻZ]YCIU KARTY|E-COMMERCE|KART[ĄA])|TRANSAKCJA BLIK|P[ŁL]ATNO[ŚS][ĆC] BLIK|POS ZWROT|ZWROT ZAKUPU).*$`)
+	mbankCSV    = regexp.MustCompile(`(?i)^(?:ZAKUP PRZY U[ŻZ]YCIU KARTY|ZAKUP E-COMMERCE|ZAKUP KART[ĄA]|P[ŁL]ATNO[ŚS][ĆC] KART[ĄA])(?: W KRAJU| ZA GRANIC[ĄA])?\s+(.+?)(?:\s*/\s*([^/]*))?$`)
 	deferred    = regexp.MustCompile(`(?i)^sp[łl]ata (.+?)(?:, .*?)?\s*NR TRANSAKCJI:`)
 	unknownTown = regexp.MustCompile(`^(\p{Lu}\p{Ll}{4,}(?:[ -]\p{L}+)?)\p{Lu}`)
 	phoneStart  = regexp.MustCompile(`^[\d()+\- ]{7,}`)
@@ -101,6 +102,7 @@ func site(s string) string {
 
 // ReadBankText takes a bank's payment texts apart. Enable Banking passes on what each bank writes:
 //   - mBank: "SALON ROZA ZAKUP PRZY UŻYCIU KARTY W KRAJU", "1/Firm Ltd 2/Its address";
+//   - mBank's CSV: "ZAKUP PRZY UŻYCIU KARTY SALON ROZA 12 /KRAKOW";
 //   - PKO: "ELBLAGZABKA Z5389 K.1PL CARD-PAYMENT" (town, shop and country in one), or the same in
 //     columns: "Dom Lekow 01             Elblag       POL PAYMENT";
 //   - PKO, paying back a deferred online payment: "SPŁATA HTTPS://SHOP.PL/, ...NR TRANSAKCJI:...".
@@ -136,6 +138,13 @@ func ReadBankText(counterparty, description string) BankPaymentText {
 		if m := pkoGlued.FindStringSubmatch(d); m != nil {
 			shop, town := withoutTown(strings.TrimSpace(phoneStart.ReplaceAllString(m[1], "")), true)
 			return BankPaymentText{Kind: KindCard, Party: shop, Town: town}
+		}
+		if m := mbankCSV.FindStringSubmatch(d); m != nil {
+			t := strings.TrimSpace(m[2])
+			if n, ok := townNames()[Key(t)]; ok {
+				t = n
+			}
+			return BankPaymentText{Kind: KindCard, Party: strings.TrimSpace(m[1]), Town: t}
 		}
 		if m := mbankCard.FindStringSubmatch(d); m != nil {
 			_, town := withoutTown(m[1], false)

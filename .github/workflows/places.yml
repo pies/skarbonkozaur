@@ -1,0 +1,28 @@
+# Each month: the businesses and towns of Poland from OpenStreetMap (via Geofabrik), made small by cmd/places and put
+# in the "places" release, where the app downloads them. Data © OpenStreetMap contributors, under the ODbL.
+name: Places
+on:
+  schedule:
+    - cron: "17 4 3 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  places:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Download Poland
+        run: curl -sSfL -o poland.osm.pbf https://download.geofabrik.de/europe/poland-latest.osm.pbf
+      - name: Make the file
+        run: go run ./cmd/places poland.osm.pbf places-pl.tsv.gz
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view places >/dev/null 2>&1 || gh release create places --title "Firmy z OpenStreetMap" \
+            --notes "Firmy i miejscowości w Polsce z OpenStreetMap, co miesiąc. Dane © współtwórcy OpenStreetMap, licencja ODbL." --latest=false
+          gh release upload places places-pl.tsv.gz --clobber

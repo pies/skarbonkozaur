@@ -131,7 +131,11 @@ func (w *Window) sortCard(u budget.Unsorted, left int) gtk.Widgetter {
 	}
 
 	if u.What != "" {
-		said := wrapped("Claude: "+u.What, "dim-label")
+		who := "Claude: "
+		if u.From == "map" {
+			who = ""
+		}
+		said := wrapped(who+u.What, "dim-label")
 		card.Append(said)
 	}
 	card.Append(text("Na co to było?", "heading"))

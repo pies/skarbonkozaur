@@ -542,6 +542,10 @@ func (b *Budget) SyncAll(present bool) (SyncResult, error) {
 			r.Errors = append(r.Errors, "Claude: "+e.Error())
 		}
 	}
+	// New businesses: recognised before they reach the user to sort out.
+	if _, e := b.Recognise(); e != nil {
+		r.Errors = append(r.Errors, "Rozpoznawanie firm: "+e.Error())
+	}
 	b.changed("payments")
 	return r, err
 }

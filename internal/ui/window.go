@@ -306,6 +306,12 @@ func (w *Window) scheduled() bool {
 			_, err := w.b.SyncAll(false)
 			return err
 		})
+	} else {
+		// Businesses not tried yet (Claude was set up since, say) are recognised now, not at the next fetch.
+		w.background("Rozpoznaję firmy", func() error {
+			_, err := w.b.Recognise()
+			return err
+		})
 	}
 	return false
 }

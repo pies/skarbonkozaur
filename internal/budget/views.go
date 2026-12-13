@@ -604,7 +604,8 @@ type Unsorted struct {
 	Guesses  []CategoryInfo `json:"guesses"`
 	First    string         `json:"first"` // a payment's id, to sort by
 	Asked    bool           `json:"asked"` // Claude was asked about it
-	What     string         `json:"what"`  // what Claude said it is
+	What     string         `json:"what"`  // what Claude or the map said it is
+	From     string         `json:"from"`  // who said it: "claude" or "map"
 }
 
 // Unsorted are the payees the app isn't sure of: businesses first, then people, the most money first.
@@ -668,8 +669,8 @@ func (b *Budget) Unsorted() ([]Unsorted, error) {
 		if subject == "" {
 			subject = "id:" + u.First
 		}
-		idea, asked := ideas[subject]
-		u.Asked, u.What = asked, idea.What
+		idea := ideas[subject]
+		u.Asked, u.What, u.From = idea.Source == "claude", idea.What, idea.Source
 		for _, g := range l.Guesses(logic.GuessInput{Text: s.Party + " " + s.Text, PayeeKey: u.Key, PayeeName: u.Name, Person: u.Person, Ideas: idea.Options}) {
 			u.Guesses = append(u.Guesses, info(g))
 		}

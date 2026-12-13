@@ -21,6 +21,11 @@ type Brain interface {
 	Answer(system, user string, schema map[string]any) (string, error)
 }
 
+// Searcher is a Brain that can also search the web, at most searches times, and answers in plain text.
+type Searcher interface {
+	Research(system, user string, searches int) (string, error)
+}
+
 // Why says why Claude didn't answer, to tell the user.
 type Why int
 
@@ -78,28 +83,68 @@ func (c *Claude) Answer(system, user string, schema map[string]any) (string, err
 		Messages: []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock(user))},
 	})
 	if err != nil {
-		var api *anthropic.Error
-		if errors.As(err, &api) {
-			switch {
-			case api.StatusCode == 401 || api.StatusCode == 403:
-				return "", &Error{WhyKey, err}
-			case api.StatusCode == 429 || api.StatusCode == 529 || api.StatusCode >= 500:
-				return "", &Error{WhyBusy, err}
-			}
-			return "", &Error{WhyOther, err}
-		}
-		return "", &Error{WhyOffline, err}
+		return "", failed(err)
 	}
 	if r.StopReason != anthropic.StopReasonEndTurn {
 		return "", &Error{WhyOther, fmt.Errorf("stopped: %s", r.StopReason)}
 	}
+	return text(r), nil
+}
+
+// Research lets Claude search the web (from Poland) and answer in text. Web results come with citations, which
+// structured output doesn't take, so the answer is plain text, read by the caller.
+func (c *Claude) Research(system, user string, searches int) (string, error) {
+	params := anthropic.MessageNewParams{
+		Model:     anthropic.Model(c.model),
+		MaxTokens: 16000,
+		System:    []anthropic.TextBlockParam{{Text: system, CacheControl: anthropic.NewCacheControlEphemeralParam()}},
+		Tools: []anthropic.ToolUnionParam{{OfWebSearchTool20260318: &anthropic.WebSearchTool20260318Param{
+			MaxUses:      anthropic.Int(int64(searches)),
+			UserLocation: anthropic.UserLocationParam{Country: anthropic.String("PL"), Timezone: anthropic.String("Europe/Warsaw")},
+		}}},
+		Messages: []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock(user))},
+	}
+	var b strings.Builder
+	// The server stops its search loop now and then (pause_turn); the reply is sent back as it is to go on.
+	for range 4 {
+		r, err := c.client.Messages.New(context.Background(), params)
+		if err != nil {
+			return "", failed(err)
+		}
+		b.WriteString(text(r))
+		if r.StopReason != anthropic.StopReasonPauseTurn {
+			if r.StopReason != anthropic.StopReasonEndTurn {
+				return b.String(), &Error{WhyOther, fmt.Errorf("stopped: %s", r.StopReason)}
+			}
+			return b.String(), nil
+		}
+		params.Messages = append(params.Messages, r.ToParam())
+	}
+	return b.String(), nil
+}
+
+func text(r *anthropic.Message) string {
 	var b strings.Builder
 	for _, block := range r.Content {
 		if t, ok := block.AsAny().(anthropic.TextBlock); ok {
 			b.WriteString(t.Text)
 		}
 	}
-	return b.String(), nil
+	return b.String()
+}
+
+func failed(err error) error {
+	var api *anthropic.Error
+	if errors.As(err, &api) {
+		switch {
+		case api.StatusCode == 401 || api.StatusCode == 403:
+			return &Error{WhyKey, err}
+		case api.StatusCode == 429 || api.StatusCode == 529 || api.StatusCode >= 500:
+			return &Error{WhyBusy, err}
+		}
+		return &Error{WhyOther, err}
+	}
+	return &Error{WhyOffline, err}
 }
 
 // schema helpers
