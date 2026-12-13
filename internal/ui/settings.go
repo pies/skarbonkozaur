@@ -4,6 +4,7 @@ import (
 	"github.com/diamondburned/gotk4-adwaita/pkg/adw"
 	"github.com/diamondburned/gotk4/pkg/gtk/v4"
 
+	"skarbonkozaur/internal/ai"
 	"skarbonkozaur/internal/budget"
 	"skarbonkozaur/internal/logic"
 )
@@ -73,5 +74,46 @@ func (w *Window) settings() {
 	if nOwn == 0 {
 		own.SetDescription("Nie masz jeszcze własnych kategorii. Utworzysz je, wpisując nową nazwę przy wyborze kategorii.")
 	}
-	w.dialog("Ustawienia", 640, look, budgets, own)
+	w.dialog("Ustawienia", 640, look, w.claudeSettings(), budgets, own)
+}
+
+// claudeSettings: the user's own Anthropic API key, which model, and asking now.
+func (w *Window) claudeSettings() gtk.Widgetter {
+	g := group("Claude")
+	g.SetDescription("Claude podpowiada, czym są nieznane produkty z paragonów i odbiorcy, i nazywa konta. Wysyłane są tylko nazwy: " +
+		"bez kwot, dat, numerów kont i tytułów przelewów. Potrzebny jest własny klucz API z platform.claude.com (płatny za użycie).")
+	key := adw.NewPasswordEntryRow()
+	key.SetTitle("Klucz API")
+	key.SetText(w.b.AIKey())
+	key.SetShowApplyButton(true)
+	key.ConnectApply(func() {
+		if !w.fail("Nie udało się zapisać", w.b.SetAIKey(key.Text())) {
+			w.toast("Zapisano klucz")
+		}
+	})
+	g.Add(key)
+	at := 0
+	for i, m := range ai.Models {
+		if m == w.b.AIModel() {
+			at = i
+		}
+	}
+	g.Add(choice("Model", []string{"Haiku 5.5 (szybki i tani)", "Opus 5.5 (dokładniejszy)"}, at, func(i int) {
+		w.fail("Nie udało się zapisać", w.b.SetAIModel(ai.Models[i]))
+	}))
+	g.Add(link("Zapytaj teraz", "O nowe produkty z paragonów i nienazwane konta. Dzieje się to też przy każdym pobieraniu.", func() {
+		if !w.b.HasAI() {
+			w.toast("Najpierw wpisz klucz API")
+			return
+		}
+		w.background("Pytam Claude'a", func() error {
+			if _, err := w.b.AskClaude(8); err != nil {
+				return err
+			}
+			_, err := w.b.NameAccounts()
+			return err
+		})
+	}))
+	g.Add(link("Utwórz klucz API", "platform.claude.com", func() { w.launch("https://platform.claude.com/settings/keys") }))
+	return g
 }

@@ -13,8 +13,10 @@ import (
 	"sync"
 	"time"
 
+	"skarbonkozaur/internal/ai"
 	"skarbonkozaur/internal/bank"
 	"skarbonkozaur/internal/logic"
+	"skarbonkozaur/internal/receipt"
 )
 
 // SortVersion goes up when the sorting rules change: saved payments are then sorted again.
@@ -28,6 +30,10 @@ type Budget struct {
 	// Changed is called after anything shown may have changed (set by the UI).
 	Changed func(what string)
 	Secrets Secrets
+	// ShopSender sends the shops' requests instead of the internet, in tests.
+	ShopSender receipt.Sender
+	// Brain answers instead of Claude, in tests.
+	Brain ai.Brain
 
 	syncMu  sync.Mutex
 	syncing map[string]*SyncProgress
@@ -355,7 +361,11 @@ func (b *Budget) sorter() (*sorter, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &sorter{said, &logic.Categorizer{Holders: h, Learner: l, Rules: r}}, nil
+	ideas, err := b.sureIdeas("payee", false)
+	if err != nil {
+		return nil, err
+	}
+	return &sorter{said, &logic.Categorizer{Holders: h, Learner: l, Rules: r, Ideas: ideas}}, nil
 }
 
 func (s *sorter) sort(counterparty, description string, amount int64, mcc, bankCategory string) sorted {

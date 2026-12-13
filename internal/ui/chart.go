@@ -82,6 +82,34 @@ func (d *drawing) size(s string) float64 {
 
 // monthsChart draws the spending of each month as a bar; the chosen month is full pink. A click on a bar chooses its month.
 func monthsChart(bars []budget.YearBar, chosen string, pick func(month string)) gtk.Widgetter {
+	var cb []chartBar
+	at := -1
+	for i, b := range bars {
+		m, _ := logic.ParseMonth(b.Month)
+		label := monthShort[m.Num()-1]
+		if m.Num() == 1 || i == 0 {
+			label += " " + itoa(m.Year()%100)
+		}
+		hint := monthTitle(m) + ": wydano " + round(b.Spent)
+		if b.Income > 0 {
+			hint += ", wpływy " + round(b.Income)
+		}
+		cb = append(cb, chartBar{label, hint, b.Spent})
+		if b.Month == chosen {
+			at = i
+		}
+	}
+	return barChart(cb, at, func(i int) { pick(bars[i].Month) })
+}
+
+// chartBar is one bar: its label under it ("" for none), what is said about it on hover, and its value in grosze.
+type chartBar struct {
+	label, hint string
+	value       int64
+}
+
+// barChart draws bars; the chosen one (-1: none) is full pink. A click on a bar picks it.
+func barChart(bars []chartBar, chosen int, pick func(i int)) gtk.Widgetter {
 	box := vbox(6)
 	box.AddCSSClass("card")
 	box.AddCSSClass("chart")
@@ -103,29 +131,20 @@ func monthsChart(bars []budget.YearBar, chosen string, pick func(month string)) 
 	say := func() {
 		i := hover
 		if i < 0 {
-			for k, b := range bars {
-				if b.Month == chosen {
-					i = k
-				}
-			}
+			i = chosen
 		}
-		if i < 0 {
+		if i < 0 || i >= len(bars) {
 			hint.SetText(" ")
 			return
 		}
-		m, _ := logic.ParseMonth(bars[i].Month)
-		s := monthTitle(m) + ": wydano " + round(bars[i].Spent)
-		if bars[i].Income > 0 {
-			s += ", wpływy " + round(bars[i].Income)
-		}
-		hint.SetText(s)
+		hint.SetText(bars[i].hint)
 	}
 	say()
 	area.SetDrawFunc(func(a *gtk.DrawingArea, cr *cairo.Context, width, height int) {
 		d := newDrawing(a, cr)
 		top := 0.0
 		for _, b := range bars {
-			top = math.Max(top, float64(b.Spent)/100)
+			top = math.Max(top, float64(b.value)/100)
 		}
 		step := niceStep(top, 3)
 		top = math.Max(step, math.Ceil(top/step)*step)
@@ -149,9 +168,9 @@ func monthsChart(bars []budget.YearBar, chosen string, pick func(month string)) 
 		bw := math.Max(2, math.Min(slot*0.62, 44))
 		for i, b := range bars {
 			cx := left + slot*(float64(i)+0.5)
-			v := float64(b.Spent) / 100
+			v := float64(b.value) / 100
 			alpha := 0.35
-			if b.Month == chosen {
+			if i == chosen {
 				alpha = 1
 			} else if i == hover {
 				alpha = 0.6
@@ -170,12 +189,9 @@ func monthsChart(bars []budget.YearBar, chosen string, pick func(month string)) 
 				cr.SetSourceRGBA(pink[0], pink[1], pink[2], alpha)
 				cr.Fill()
 			}
-			m, _ := logic.ParseMonth(b.Month)
-			label := monthShort[m.Num()-1]
-			if m.Num() == 1 || i == 0 {
-				label += " " + itoa(m.Year()%100)
+			if b.label != "" {
+				d.text(b.label, cx, bottom+4, 0.5, map[bool]float64{true: 0.9, false: 0.6}[i == chosen], i == chosen)
 			}
-			d.text(label, cx, bottom+4, 0.5, map[bool]float64{true: 0.9, false: 0.6}[b.Month == chosen], b.Month == chosen)
 		}
 	})
 	motion := gtk.NewEventControllerMotion()
@@ -191,7 +207,7 @@ func monthsChart(bars []budget.YearBar, chosen string, pick func(month string)) 
 	click := gtk.NewGestureClick()
 	click.ConnectReleased(func(_ int, x, _ float64) {
 		if i := at(x); i >= 0 {
-			pick(bars[i].Month)
+			pick(i)
 		}
 	})
 	area.AddController(click)

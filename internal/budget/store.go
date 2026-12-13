@@ -79,6 +79,47 @@ var migrations = []string{
 	CREATE TABLE bank_raw (kind TEXT NOT NULL, id TEXT NOT NULL, at INTEGER NOT NULL, json TEXT NOT NULL, PRIMARY KEY (kind, id));
 	CREATE TABLE setting (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 	CREATE TABLE log (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, text TEXT NOT NULL);`,
+	`-- Receipts: from shops' apps, e-mails and photos. A mail has no items, only its text.
+	CREATE TABLE receipt (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		shop TEXT NOT NULL,
+		day INTEGER NOT NULL,
+		total INTEGER NOT NULL,
+		payment TEXT,                 -- the payment it was paid with, once found
+		text TEXT NOT NULL,           -- what it was read from: the shop's data, the mail's rows, the photo's text
+		external_id TEXT UNIQUE,      -- "lidl:123", "mail:…", "photo:…"
+		photo TEXT NOT NULL DEFAULT ''
+	);
+	CREATE INDEX receipt_payment ON receipt(payment);
+	CREATE TABLE receipt_item (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		receipt INTEGER NOT NULL REFERENCES receipt(id) ON DELETE CASCADE,
+		name TEXT NOT NULL,
+		amount INTEGER NOT NULL,
+		section TEXT NOT NULL,
+		category TEXT NOT NULL DEFAULT '' -- '': the section's
+	);
+	CREATE INDEX receipt_item_receipt ON receipt_item(receipt);
+	-- Where the user put a product, by the key of its name.
+	CREATE TABLE item_rule (key TEXT PRIMARY KEY, section TEXT NOT NULL, category TEXT NOT NULL);
+	-- Shop accounts and the mailbox: how far their receipts were fetched.
+	CREATE TABLE receipt_source (
+		id TEXT PRIMARY KEY,          -- "LIDL", "LIDL2", "MAIL"
+		complete INTEGER NOT NULL DEFAULT 0,
+		last_sync INTEGER,
+		last_error TEXT NOT NULL DEFAULT ''
+	);`,
+	`-- What Claude made of a payee ("payee") or product ("item"), by its key. options: category paths, the best first.
+	CREATE TABLE idea (
+		about TEXT NOT NULL,
+		subject TEXT NOT NULL,
+		name TEXT NOT NULL,
+		what TEXT NOT NULL,
+		sure INTEGER NOT NULL,
+		options TEXT NOT NULL,
+		at INTEGER NOT NULL,
+		PRIMARY KEY (about, subject)
+	);`,
 }
 
 // DataDir is where Skarbonkozaur keeps its data: $XDG_DATA_HOME/skarbonkozaur.

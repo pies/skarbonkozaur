@@ -102,8 +102,15 @@ func (w *Window) filterBar() gtk.Widgetter {
 		b.ConnectClicked(func() { drop(); w.refresh() })
 		bar.Append(b)
 	}
-	if m, ok := logic.ParseMonth(f.Month); ok {
+	if d, ok := logic.ParseDay(f.Day); ok {
+		chip(budget.DayTitle(d), func() { f.Day = "" })
+	} else if m, ok := logic.ParseMonth(f.Month); ok {
 		chip(monthTitle(m), func() { f.Month = "" })
+	} else if f.Year > 0 {
+		chip(itoa(f.Year), func() { f.Year = 0 })
+	}
+	if f.Spent {
+		chip("Tylko wydatki", func() { f.Spent = false })
 	}
 	if f.Category != "" {
 		chip(logic.Category(f.Category).PathLabel(true), func() { f.Category = "" })
@@ -178,7 +185,7 @@ func (w *Window) chooseMonth() {
 	a.SetResponseAppearance("yes", adw.ResponseSuggested)
 	a.ConnectResponse(func(r string) {
 		if r == "yes" {
-			w.filter.Month = (now - logic.Month(drop.Selected())).String()
+			w.filter.Month, w.filter.Day, w.filter.Year = (now - logic.Month(drop.Selected())).String(), "", 0
 			w.refresh()
 		}
 	})
@@ -357,7 +364,11 @@ func (w *Window) openPayment(id string) {
 		box := vbox(0, l)
 		l.SetMarginStart(0)
 		bank.Add(box)
-		content.SetChild(column(760, top, cat, payee, bank))
+		parts := []gtk.Widgetter{top, cat}
+		if g := w.receiptGroup(p); g != nil {
+			parts = append(parts, g)
+		}
+		content.SetChild(column(760, append(parts, payee, bank)...))
 	}
 	draw()
 	view := adw.NewToolbarView()

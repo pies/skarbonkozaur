@@ -130,6 +130,10 @@ func (w *Window) sortCard(u budget.Unsorted, left int) gtk.Widgetter {
 		card.Append(hbox(10, who, real))
 	}
 
+	if u.What != "" {
+		said := wrapped("Claude: "+u.What, "dim-label")
+		card.Append(said)
+	}
 	card.Append(text("Na co to było?", "heading"))
 	guesses := gtk.NewFlowBox()
 	guesses.SetSelectionMode(gtk.SelectionNone)
@@ -170,6 +174,26 @@ func (w *Window) sortCard(u budget.Unsorted, left int) gtk.Widgetter {
 		}
 	}, "flat")
 	bar := hbox(6, all)
+	if w.b.HasAI() && !u.Asked {
+		askB := button("Zapytaj Claude'a", nil, "flat")
+		askB.SetTooltipText("Wysyła tylko nazwę, miasto i kod branży")
+		askB.ConnectClicked(func() {
+			askB.SetSensitive(false)
+			askB.SetLabel("Pytam…")
+			later(func() (budget.Idea, error) { return w.b.AskPayee(u) }, func(i budget.Idea, err error) {
+				if w.fail("Claude nie odpowiedział", err) {
+					askB.SetSensitive(true)
+					askB.SetLabel("Zapytaj Claude'a")
+					return
+				}
+				if i.What == "" && len(i.Options) == 0 {
+					w.toast("Claude nie wie, co to jest")
+				}
+				w.refresh()
+			})
+		})
+		bar.Append(askB)
+	}
 	sp := gtk.NewBox(gtk.OrientationHorizontal, 0)
 	sp.SetHExpand(true)
 	bar.Append(sp)

@@ -245,6 +245,7 @@ type Row struct {
 
 // Filter picks payments to list. Empty fields don't filter.
 type Filter struct {
+	Day      string `json:"day"`   // "2026-11-05", instead of a month or year
 	Month    string `json:"month"` // "2026-11"
 	Year     int    `json:"year"`
 	Category string `json:"category"` // with everything under it
@@ -253,12 +254,16 @@ type Filter struct {
 	Person   string `json:"person"`
 	Query    string `json:"query"`
 	Unsure   bool   `json:"unsure"`
+	Spent    bool   `json:"spent"` // only money going out
 }
 
 func (b *Budget) Rows(f Filter) ([]Row, error) {
 	var where []string
 	var args []any
-	if m, ok := logic.ParseMonth(f.Month); ok {
+	if d, ok := logic.ParseDay(f.Day); ok {
+		where = append(where, "day = ?")
+		args = append(args, int(d))
+	} else if m, ok := logic.ParseMonth(f.Month); ok {
 		where = append(where, "day BETWEEN ? AND ?")
 		args = append(args, int(m.First()), int(m.Last()))
 	} else if f.Year > 0 {
@@ -277,6 +282,9 @@ func (b *Budget) Rows(f Filter) ([]Row, error) {
 	if f.Account != "" {
 		where = append(where, "account = ?")
 		args = append(args, f.Account)
+	}
+	if f.Spent {
+		where = append(where, "amount < 0")
 	}
 	ps, err := b.payments(strings.Join(where, " AND "), args...)
 	if err != nil {
@@ -358,8 +366,13 @@ func (b *Budget) Guesses(id string) ([]CategoryInfo, error) {
 			before = append(before, x.Category)
 		}
 	}
+	subject := p.PayeeKey
+	if subject == "" {
+		subject = "id:" + p.ID
+	}
+	idea, _ := b.IdeaOf("payee", subject)
 	gs := l.Guesses(logic.GuessInput{Text: p.Counterparty + " " + p.Description, Note: p.Note, PayeeKey: p.PayeeKey, PayeeName: p.Payee, MCC: p.MCC,
-		BankCategory: p.BankCategory, Before: before, Person: logic.IsPerson([]logic.Sides{{Party: p.Counterparty, Text: p.Description}})})
+		BankCategory: p.BankCategory, Before: before, Ideas: idea.Options, Person: logic.IsPerson([]logic.Sides{{Party: p.Counterparty, Text: p.Description}})})
 	var out []CategoryInfo
 	for _, g := range gs {
 		out = append(out, info(g))
@@ -417,10 +430,21 @@ func (b *Budget) Month(month, person string) (MonthView, error) {
 	if err != nil {
 		return MonthView{}, err
 	}
+	splits, err := b.splits()
+	if err != nil {
+		return MonthView{}, err
+	}
 	var entries []logic.Entry
 	v := MonthView{Month: m.String(), Payments: len(rows)}
 	for _, r := range rows {
-		entries = append(entries, logic.Entry{Day: r.Day, Amount: r.PLN, Category: r.Category})
+		// A payment with a receipt counts in the categories of what was bought.
+		if lines := splits[r.ID]; len(lines) > 0 && r.Amount != 0 {
+			for _, part := range logic.Split(r.Amount, r.Category, lines) {
+				entries = append(entries, logic.Entry{Day: r.Day, Amount: r.PLN * part.Amount / r.Amount, Category: part.Category})
+			}
+		} else {
+			entries = append(entries, logic.Entry{Day: r.Day, Amount: r.PLN, Category: r.Category})
+		}
 		if !r.Sure && r.Category.Spending() {
 			v.Unsure++
 			v.UnsureAmount += r.PLN
@@ -579,6 +603,8 @@ type Unsorted struct {
 	Samples  []string       `json:"samples"`
 	Guesses  []CategoryInfo `json:"guesses"`
 	First    string         `json:"first"` // a payment's id, to sort by
+	Asked    bool           `json:"asked"` // Claude was asked about it
+	What     string         `json:"what"`  // what Claude said it is
 }
 
 // Unsorted are the payees the app isn't sure of: businesses first, then people, the most money first.
@@ -592,6 +618,10 @@ func (b *Budget) Unsorted() ([]Unsorted, error) {
 		return nil, err
 	}
 	l, err := b.learner()
+	if err != nil {
+		return nil, err
+	}
+	ideas, err := b.ideas("payee")
 	if err != nil {
 		return nil, err
 	}
@@ -634,7 +664,13 @@ func (b *Budget) Unsorted() ([]Unsorted, error) {
 			u.Person = logic.IsPerson(sides[k])
 		}
 		s := sides[k][0]
-		for _, g := range l.Guesses(logic.GuessInput{Text: s.Party + " " + s.Text, PayeeKey: u.Key, PayeeName: u.Name, Person: u.Person}) {
+		subject := u.Key
+		if subject == "" {
+			subject = "id:" + u.First
+		}
+		idea, asked := ideas[subject]
+		u.Asked, u.What = asked, idea.What
+		for _, g := range l.Guesses(logic.GuessInput{Text: s.Party + " " + s.Text, PayeeKey: u.Key, PayeeName: u.Name, Person: u.Person, Ideas: idea.Options}) {
 			u.Guesses = append(u.Guesses, info(g))
 		}
 		out = append(out, *u)

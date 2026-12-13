@@ -19,10 +19,17 @@ Icon=local.pies.Skarbonkozaur
 Type=Application
 Categories=GNOME;GTK;Office;Finance;
 StartupNotify=true
-MimeType=x-scheme-handler/skarbonkozaur;
+MimeType=x-scheme-handler/skarbonkozaur;x-scheme-handler/com.lidlplus.app;x-scheme-handler/com.kaufland.kaufland;x-scheme-handler/app;
 DESKTOP
 gtk-update-icon-cache -f -t -q "$data/icons/hicolor" 2>/dev/null || true
 update-desktop-database -q "$data/applications" 2>/dev/null || true
 # Bank logins come back as skarbonkozaur:// addresses.
 xdg-mime default local.pies.Skarbonkozaur.desktop x-scheme-handler/skarbonkozaur 2>/dev/null || true
+# Shop logins (Lidl Plus, Kaufland, Moja Biedronka) come back to their phone apps' addresses: open those here, unless
+# something else already does.
+for scheme in com.lidlplus.app com.kaufland.kaufland app; do
+  if [ -z "$(xdg-mime query default "x-scheme-handler/$scheme" 2>/dev/null)" ]; then
+    xdg-mime default local.pies.Skarbonkozaur.desktop "x-scheme-handler/$scheme" 2>/dev/null || true
+  fi
+done
 echo "Installed. Start Skarbonkozaur from the app grid."

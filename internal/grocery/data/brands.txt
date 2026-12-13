@@ -1,0 +1,551 @@
+# Brands sold in every country the app knows (Poland, the UK, the US): "Spelling, other ways it's said"
+# under section headings, as in brands_<country>.txt (which add each country's own brands and shops' brands).
+# DAIRY
+Danone
+Activia
+Actimel
+Alpro
+Philadelphia
+Président, president
+Galbani
+Babybel
+Müller, muller, miller
+Arla
+Lurpak
+Oatly
+# BAKERY
+Dr. Oetker, dr oetker, oetker
+# FROZEN
+Magnum
+Ben & Jerry's, ben and jerrys, ben jerrys
+Häagen-Dazs, haagen dazs
+Carte d'Or, carte dor
+McCain, mccain
+Iglo, Birds Eye
+Dr. Oetker Ristorante, ristorante
+# PANTRY
+Barilla
+Knorr
+Heinz
+Hellmann's, hellmanns
+Ben's Original, uncle ben's, uncle bens
+Kikkoman
+Old El Paso
+Blue Dragon
+Nestlé, nestle
+Kellogg's, kelloggs
+# SPICES
+Tabasco
+Kamis
+McCormick
+Maggi
+# BREAKFAST
+Nescafé, nescafe
+Nespresso
+Lavazza
+Jacobs
+Tchibo
+Lipton
+Twinings
+Dilmah
+Ahmad Tea, ahmad
+Nutella
+Kellogg's, kelloggs
+Nesquik
+Cini Minis
+Corn Flakes, cornflakes
+# SNACKS
+Milka
+Lindt
+Kinder
+Ferrero Rocher, ferrero
+Raffaello
+Toblerone
+Snickers
+Mars
+Twix
+Bounty
+M&M's, m&ms, m and m's, eminem
+KitKat, kit kat
+Oreo
+Haribo
+Pringles
+Lay's, lays
+Doritos
+Cheetos
+Tic Tac, tictac
+Mentos
+Orbit
+Airwaves
+Hubba Bubba
+Chupa Chups
+Ritter Sport
+Merci
+Toffifee
+Celebrations
+Maltesers
+Skittles
+# DRINKS
+Coca-Cola, coca cola, coke
+Pepsi
+Fanta
+Sprite
+7UP, seven up
+Mountain Dew
+Schweppes
+Red Bull, redbull
+Monster
+Tropicana
+Lipton Ice Tea, ice tea
+Fuze Tea, fuzetea
+Evian
+Perrier
+San Pellegrino
+Vittel
+Volvic
+Powerade
+Gatorade
+# ALCOHOL
+Heineken
+Carlsberg
+Corona
+Guinness
+Stella Artois
+Budweiser
+Desperados
+Somersby
+Absolut
+Smirnoff
+Finlandia
+Jack Daniel's, jack daniels
+Johnnie Walker
+Jameson
+Ballantine's, ballantines
+Jim Beam
+Bacardi
+Captain Morgan
+Havana Club
+Martini
+Aperol
+Campari
+Baileys
+Jägermeister, jagermeister
+Hennessy
+Gordon's, gordons
+Bombay Sapphire
+Beefeater
+Moët, moet
+# HOUSEHOLD
+Persil
+Ariel
+Vanish
+Lenor
+Fairy
+Finish
+Somat
+Domestos
+Cif
+Ajax
+Mr Proper, mr clean
+Air Wick, airwick
+Glade
+Febreze
+Pronto
+Pledge
+Harpic
+Calgon
+Swiffer
+Vileda
+Scotch-Brite, scotch brite
+Raid
+Durex
+Kleenex
+Zewa
+Foxy
+Tempo
+# PERSONAL
+Nivea
+Dove
+Rexona
+Axe
+Old Spice
+Adidas
+Gillette
+Wilkinson
+Venus
+Colgate
+Oral-B, oral b
+Sensodyne
+Aquafresh
+Elmex
+Listerine
+Head & Shoulders, head and shoulders
+Pantene
+Garnier
+L'Oréal, loreal, l oreal
+Elseve
+Schwarzkopf
+Gliss
+Syoss
+Palette
+Fructis
+Timotei
+Herbal Essences
+Johnson's, johnsons
+Neutrogena
+Vaseline
+Carmex
+Bioderma
+La Roche-Posay, la roche posay
+Vichy
+CeraVe
+Cetaphil
+Eucerin
+Maybelline
+Max Factor
+Rimmel
+Bourjois
+Essence
+Tampax
+o.b., ob
+Palmolive
+Le Petit Marseillais, petit marseillais
+Isana
+Balea
+# HEALTH
+Nurofen
+Strepsils
+Gaviscon
+Rennie
+Voltaren
+Vicks
+Otrivin
+Sudafed
+Imodium
+Bepanthen
+Centrum
+Supradyn
+Ensure
+Accu-Chek, accu chek
+Omron
+# BABY
+Pampers
+Huggies
+Hipp
+Gerber
+Nestlé Nan, nan
+Aptamil
+Bebilon
+Avent, philips avent
+Tommee Tippee
+NUK
+MAM
+Chicco
+Johnson's Baby, johnsons baby
+Sudocrem
+# PETS
+Whiskas
+Pedigree
+Felix
+Purina
+Royal Canin
+Sheba
+Friskies
+Gourmet
+Kitekat
+Cesar
+Dreamies
+Brit
+Animonda
+Josera
+Hill's, hills
+Catisfactions
+Trixie
+Vitakraft
+# HOME
+IKEA
+Tefal
+Zwilling
+WMF
+Fissler
+Berghoff
+Le Creuset
+Pyrex
+Fiskars
+Brabantia
+Joseph Joseph
+Curver
+Tupperware
+Duralex
+Bormioli
+Luminarc
+Villeroy & Boch, villeroy boch
+Yankee Candle
+Kela
+Leifheit
+Rubbermaid
+OXO
+Stanley
+Thermos
+Contigo
+Brita
+# DIY
+Bosch
+Makita
+DeWalt, de walt
+Black+Decker, black and decker, black decker
+Stanley
+Milwaukee
+Ryobi
+Einhell
+Metabo
+Hitachi
+HiKOKI, hikoki
+Festool
+Dremel
+Karcher, kärcher
+Würth, wurth
+Fischer
+Rawlplug
+WD-40, wd40, wd 40
+Loctite
+Pattex
+Bostik
+Soudal
+Gorilla
+UHU
+Sika
+Tesa
+3M
+Philips
+Osram
+Ledvance
+Ikea Tradfri, tradfri
+Yale
+Abus
+Master Lock
+Wolfcraft
+Leatherman
+Victorinox
+Gerber
+Knipex
+Wera
+Wiha
+Bahco
+Irwin
+Estwing
+# GARDEN
+Gardena
+Husqvarna
+Stihl
+Honda
+Worx
+Flymo
+Weber
+Char-Broil, char broil
+Campingaz
+Substral
+Miracle-Gro, miracle gro
+Roundup
+Keter
+Hozelock
+# ELECTRONICS
+Samsung
+Apple
+iPhone, ajfon
+iPad, ajpad
+MacBook, makbuk
+AirPods, airpodsy
+Sony
+PlayStation, playstation, plejstejszon
+Xbox, iksboks
+Nintendo
+LG
+Xiaomi, ksiaomi, szaomi
+Huawei
+Motorola
+Nokia
+Google Pixel
+OnePlus, one plus
+Oppo
+Realme
+Lenovo
+Dell
+HP, hp
+Asus
+Acer
+MSI
+Logitech
+Razer
+SteelSeries, steel series
+Corsair
+JBL
+Bose
+Sennheiser
+Beats
+Marshall
+Anker
+Belkin
+Baseus
+Ugreen
+TP-Link, tp link
+Netgear
+SanDisk, san disk
+Kingston
+Western Digital, wd
+Seagate
+Canon
+Nikon
+Epson
+Brother
+GoPro, go pro
+Garmin
+Fitbit
+Amazon Echo, alexa
+Kindle
+Fire TV, firestick
+Chromecast
+Roku
+Duracell
+Energizer
+Varta
+Panasonic
+Philips
+Braun
+Remington
+Babyliss
+Rowenta
+Tefal
+Dyson
+iRobot, roomba
+Roborock
+Dreame
+Vileda
+Karcher
+DeLonghi, de longhi, delonghi
+Krups
+Saeco
+Siemens
+Bosch
+Miele
+Electrolux
+AEG
+Whirlpool
+Beko
+Gorenje
+Hoover
+Indesit
+Toshiba
+Hisense
+TCL
+Philips Hue
+Ninja
+Russell Hobbs
+Kenwood
+KitchenAid, kitchen aid
+Moulinex
+Smeg
+Nutribullet
+Vitamix
+Instant Pot, instant pot
+# OFFICE
+Bic
+Pilot
+Parker
+Pentel
+Uni-ball, uniball
+Stabilo
+Faber-Castell, faber castell
+Staedtler
+Sharpie
+Edding
+Post-it, post it
+Pritt
+Leitz
+Esselte
+Moleskine
+Oxford
+Crayola
+Giotto
+Tipp-Ex, tipp ex, tippex
+Fellowes
+# CLOTHES
+Adidas
+Nike
+Puma
+Reebok
+New Balance
+Converse
+Vans
+Skechers
+Asics
+Under Armour
+The North Face, north face
+Columbia
+Levi's, levis
+Wrangler
+Tommy Hilfiger
+Calvin Klein
+Lacoste
+Ralph Lauren
+Hugo Boss
+Timberland
+Crocs
+Birkenstock
+Dr. Martens, dr martens
+Ecco
+Geox
+Clarks
+Zara
+H&M, h and m
+Uniqlo
+# TOYS
+Lego, lego duplo, duplo
+Playmobil
+Mattel
+Barbie
+Hot Wheels
+Fisher-Price, fisher price
+Hasbro
+Monopoly
+Nerf
+Play-Doh, play doh
+Paw Patrol, psi patrol
+Peppa Pig, świnka peppa, swinka pepa
+Disney
+Marvel
+Star Wars
+Pokémon, pokemon
+Minecraft
+Ravensburger
+Clementoni
+Vtech
+Melissa & Doug
+LOL Surprise, lol
+Hatchimals
+Squishmallows
+Jenga
+Scrabble
+Dobble
+# AUTO
+Castrol
+Shell Helix, helix
+Mobil 1, mobil
+Liqui Moly
+Valvoline
+Motul
+Turtle Wax, turtle wax
+Meguiar's, meguiars
+Sonax
+Armor All
+Prestone
+Bosch
+Osram
+Philips
+Michelin
+Bridgestone
+Goodyear
+Continental
+Pirelli
+Dunlop
+Varta

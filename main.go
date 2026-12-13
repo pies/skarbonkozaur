@@ -19,14 +19,14 @@ func main() {
 	if err != nil {
 		fail(err)
 	}
-	// "skarbonkozaur fetch": fetch from the banks and exit, for a timer while the window is closed.
+	// "skarbonkozaur fetch": fetch from the banks, shops and mailbox and exit, for a timer while the window is closed.
 	if len(os.Args) > 1 && os.Args[1] == "fetch" {
 		b, err := budget.Open(dir, budget.Keyring{})
 		if err != nil {
 			fail(err)
 		}
 		defer b.Close()
-		r, err := b.Sync("", false)
+		r, err := b.SyncAll(false)
 		if err != nil {
 			fail(err)
 		}
@@ -56,6 +56,30 @@ func main() {
 		}
 		return
 	}
+	// "skarbonkozaur receipt photo.jpg": read a receipt from a photo or screenshot and exit.
+	if len(os.Args) > 2 && os.Args[1] == "receipt" {
+		b, err := budget.Open(dir, budget.Keyring{})
+		if err != nil {
+			fail(err)
+		}
+		defer b.Close()
+		for _, name := range os.Args[2:] {
+			data, err := os.ReadFile(name)
+			if err != nil {
+				fail(err)
+			}
+			id, added, err := b.ImportPhoto(name, data)
+			if err != nil {
+				fail(err)
+			}
+			r, err := b.Receipt(id)
+			if err != nil {
+				fail(err)
+			}
+			fmt.Printf("%s: %s %s, %d lines, total %d, new: %v, paid: %v\n", name, r.Shop, r.Day, len(r.Items), r.Total, added, r.Payment != "")
+		}
+		return
+	}
 	app := adw.NewApplication("local.pies.Skarbonkozaur", gio.ApplicationHandlesOpen)
 	var w *ui.Window
 	var b *budget.Budget
@@ -69,12 +93,16 @@ func main() {
 		}
 		w.Present()
 	})
-	// skarbonkozaur://callback?code=...: a bank's reply after login, handed on by the page at the redirect address.
+	// skarbonkozaur://callback?code=...: a bank's reply after login, handed on by the page at the redirect address. A
+	// shop's login comes back to its app's address (com.lidlplus.app://callback?code=...), which opens this app too.
 	app.ConnectOpen(func(files []gio.Filer, _ string) {
 		app.Activate()
 		for _, f := range files {
-			if uri := f.URI(); strings.HasPrefix(uri, "skarbonkozaur:") {
+			switch uri := f.URI(); {
+			case strings.HasPrefix(uri, "skarbonkozaur:"):
 				w.FinishLogin(uri)
+			case budget.IsShopReply(uri):
+				w.FinishShopLogin(uri)
 			}
 		}
 	})

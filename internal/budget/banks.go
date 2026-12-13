@@ -495,27 +495,21 @@ func (b *Budget) fetch(c *bank.Client, session, uid string, from logic.Day) (int
 // ConsentEnding: the bank's consent ends within days.
 func (l Link) ConsentEnding(days int) bool { return l.ValidUntil-time.Now().Unix() < int64(days)*86400 }
 
-// SyncHours are when banks are fetched without the user: 4 a day, as many as banks allow.
-var SyncHours = []int{6, 11, 16, 21}
+// SyncAfter is how old the last fetch may get before the app fetches by itself when it starts. Otherwise it fetches
+// only when asked.
+const SyncAfter = 24 * time.Hour
 
-// DueSync: a scheduled fetch time has passed since the last fetch of some bank.
+// DueSync: some connected bank, shop app or the mailbox hasn't been fetched for SyncAfter.
 func (b *Budget) DueSync(now time.Time) bool {
+	if b.dueReceipts(now) {
+		return true
+	}
 	links, err := b.Links()
 	if err != nil {
 		return false
 	}
-	var last time.Time
-	for _, h := range SyncHours {
-		t := time.Date(now.Year(), now.Month(), now.Day(), h, 0, 0, 0, now.Location())
-		if t.After(now) {
-			t = t.AddDate(0, 0, -1)
-		}
-		if t.After(last) {
-			last = t
-		}
-	}
 	for _, l := range links {
-		if l.LastSync < last.Unix() && l.ValidUntil > now.Unix() {
+		if l.ValidUntil > now.Unix() && now.Sub(time.Unix(l.LastSync, 0)) > SyncAfter {
 			return true
 		}
 	}

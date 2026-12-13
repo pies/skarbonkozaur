@@ -29,14 +29,15 @@ type Window struct {
 	searches map[string]string // what each list is searched for
 	sorts    map[string]sorted // and how it is sorted
 
-	month     logic.Month     // shown on the month page
-	person    string          // whose spending is shown; "" everyone's
-	unfolded  map[string]bool // categories open on the month page
-	filter    budget.Filter   // of the payments page
-	skipped   map[string]bool // payees skipped in sort-out, until the app closes
-	working   string          // long work going on, for the status line
-	bankNames []string        // banks that can be connected, fetched once
-	bankPick  string          // the bank chosen in the list
+	month     logic.Month         // shown on the month page
+	person    string              // whose spending is shown; "" everyone's
+	insight   budget.InsightQuery // shown on the insights page; no period until first shown
+	unfolded  map[string]bool     // categories open on the month page
+	filter    budget.Filter       // of the payments page
+	skipped   map[string]bool     // payees skipped in sort-out, until the app closes
+	working   string              // long work going on, for the status line
+	bankNames []string            // banks that can be connected, fetched once
+	bankPick  string              // the bank chosen in the list
 	pending   glib.SourceHandle
 }
 
@@ -53,8 +54,10 @@ func New(app *adw.Application, b *budget.Budget) *Window {
 	setTheme(b.Setting("theme"))
 
 	w.stack = adw.NewViewStack()
-	for _, p := range [][3]string{{"month", "Miesiąc", icon("piggy", "x-office-calendar-symbolic")}, {"payments", "Płatności", "view-list-symbolic"},
-		{"recurring", "Cykliczne", "media-playlist-repeat-symbolic"}, {"sort", "Do posortowania", icon("tag", "edit-find-symbolic")}, {"banks", "Banki", icon("bank", "user-home-symbolic")}} {
+	for _, p := range [][3]string{{"month", "Miesiąc", icon("piggy", "x-office-calendar-symbolic")}, {"insights", "Analiza", "utilities-system-monitor-symbolic"},
+		{"payments", "Płatności", "view-list-symbolic"},
+		{"recurring", "Cykliczne", "media-playlist-repeat-symbolic"}, {"receipts", "Paragony", icon("receipt", "x-office-document-symbolic")},
+		{"sort", "Do posortowania", icon("tag", "edit-find-symbolic")}, {"banks", "Banki", icon("bank", "user-home-symbolic")}} {
 		w.pages[p[0]] = adw.NewBin()
 		page := w.stack.AddTitledWithIcon(w.pages[p[0]], p[0], p[1], p[2])
 		if p[0] == "sort" {
@@ -113,8 +116,14 @@ func New(app *adw.Application, b *budget.Budget) *Window {
 	w.refresh()
 	w.showStatus()
 	w.background("Porządkuję płatności", func() error { return b.Resort(false) })
-	glib.TimeoutAdd(60*1000, func() bool { w.scheduled(); return true })
-	glib.IdleAdd(w.scheduled)
+	// After the start's own work (sorting payments again), so the fetch isn't skipped for it.
+	glib.TimeoutAdd(1000, func() bool {
+		if w.working != "" {
+			return true
+		}
+		w.scheduled()
+		return false
+	})
 	return w
 }
 
@@ -140,10 +149,14 @@ func (w *Window) refresh() {
 	switch name {
 	case "month":
 		bin.SetChild(w.monthPage())
+	case "insights":
+		bin.SetChild(w.insightsPage())
 	case "payments":
 		bin.SetChild(w.paymentsPage())
 	case "recurring":
 		bin.SetChild(w.recurringPage())
+	case "receipts":
+		bin.SetChild(w.receiptsPage())
 	case "sort":
 		bin.SetChild(w.sortPage())
 	case "banks":
@@ -285,21 +298,23 @@ func (w *Window) background(what string, work func() error) {
 	})
 }
 
-// scheduled fetches from the banks at the times they allow, while the window is open.
+// scheduled fetches everything when the app starts, if the last fetch was more than a day ago. Otherwise the app
+// fetches only when asked (Ctrl+R).
 func (w *Window) scheduled() bool {
 	if w.working == "" && w.b.DueSync(time.Now()) {
-		w.background("Pobieram z banków", func() error {
-			_, err := w.b.Sync("", false)
+		w.background("Pobieram z banków, sklepów i poczty", func() error {
+			_, err := w.b.SyncAll(false)
 			return err
 		})
 	}
 	return false
 }
 
-// fetchNow fetches from every bank now. It tells the banks the user is here, so it doesn't count against their limit.
+// fetchNow fetches from every bank, shop app and the mailbox now. It tells the banks the user is here, so it doesn't count
+// against their limit.
 func (w *Window) fetchNow() {
-	w.background("Pobieram z banków", func() error {
-		r, err := w.b.Sync("", true)
+	w.background("Pobieram z banków, sklepów i poczty", func() error {
+		r, err := w.b.SyncAll(true)
 		if err == nil && len(r.NeedConsent) > 0 {
 			glib.IdleAdd(func() { w.toast("Zaloguj się ponownie do: " + join(r.NeedConsent)) })
 		}

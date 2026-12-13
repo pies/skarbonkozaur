@@ -1,0 +1,1259 @@
+# DAIRY
+Łaciate, laciate
+Mlekovita
+Mlekpol
+Piątnica, piatnica
+Zott
+Danone
+Danio
+Actimel
+Activia
+Bakoma
+Jogobella
+Fantasia
+Müller, muller, mueller
+Président, president
+Hochland
+Almette
+Philadelphia
+Turek
+Bieluch
+Krasnystaw
+Rolmlecz
+Spomlek
+Sierpc
+Serenada
+Gostyń, gostyn
+Polmlek
+Mlekovita Wydojone
+Delikate
+Mleczna Dolina
+Valio
+Arla
+Lurpak
+Kerrygold
+Anchor
+Alpro
+Oatly
+Isola Bio
+Sante
+Piątnica
+Fage
+Yoplait
+Hipp
+Monte
+Galbani
+Galbani
+Lactima
+Zotty
+Robico
+Rama
+Delma
+Flora
+Benecol
+Bertolli
+Becel
+Masmix, Mas Mix
+Babuni
+Cathedral City
+Babybel
+Laughing Cow, La Vache qui rit
+Bonduelle
+# MEAT
+Sokołów, sokolow
+Morliny
+Krakus
+Tarczyński, tarczynski
+Berlinki
+Indykpol
+Drosed
+Animex
+Pikok
+Tarczyński
+Duda
+Madej Wróbel, madej wrobel
+Olewnik
+Kraina Wędlin, kraina wedlin
+Gzella
+Henryk Kania, kania
+Smaczne Wędliny
+Plukon
+Konspol
+Drobimex
+Szubryt
+Peklimar
+Biernacki
+Wierzejki
+Profi
+Podlaski
+Pamapol
+Kier
+Pekpol
+Wiejskie Smaki
+Kraina Mięs
+# FISH
+Lisner
+Graal
+Seko
+Abramczyk
+Contimax
+Kong Fish
+Mowi
+Marinero
+Rio Mare
+Frosta
+Iglo
+Birds Eye
+Findus
+Young's, youngs
+John West
+Princes
+# BAKERY
+Oskroba
+Putka
+Pano
+Schulstad
+Harry's, harrys
+Wasa
+Mestemacher
+Sonko
+Tago
+Dan Cake, dancake
+7 Days, seven days
+Chabrior
+Hovis
+Warburtons
+Kingsmill
+Mr Kipling
+Sukiennice
+# FROZEN
+Hortex
+Grycan
+Koral
+Zielona Budka
+Algida
+Magnum
+Carte d'Or, carte dor
+Ben & Jerry's, ben and jerrys, ben jerrys
+Häagen-Dazs, haagen dazs
+Cornetto
+Mrożona Kraina, mrozona kraina
+Dr. Oetker Guseppe, guseppe
+McCain, mccain
+Lamb Weston
+Aviko
+Bonduelle
+Ristorante
+Feliciana
+# PANTRY
+Lubella
+Sorella
+Melissa
+Barilla
+De Cecco
+Makarony Polskie
+Goliard
+Malma
+Czaniecki
+Pastani
+Divella
+Kupiec
+Sonko
+Uncle Ben's, uncle bens, ben's original, bens original
+Melvit
+Szymanowska
+Diamant
+Królewski, krolewski
+Kujawski
+Wielkopolski
+Bielmar
+Monini
+Pudliszki
+Heinz
+Kotlin
+Łowicz, lowicz
+Develey
+Kamis
+Prymat
+Knorr
+Winiary
+Maggi
+Vegeta
+Roleski
+Kielecki
+Hellmann's, hellmanns
+Kikkoman
+Blue Dragon
+House of Asia
+Sante
+Nestlé, nestle
+Dr. Oetker, dr oetker, oetker
+Gellwe
+Delecta
+Winiary
+Bakalland
+Helio
+Kresto
+Targroch
+Fasting
+Bob's Red Mill
+Mutti
+Cirio
+Napoleon
+Krakowski Kredens
+Łowicz
+Stovit
+Marco Polo
+Primavika
+Oleofarm
+Bonduelle
+Green Giant
+Old El Paso, old el paso
+Kucharek
+Prymat
+Tymbark
+Pastella
+Barilla
+Mutti
+# SPICES
+Kamis
+Prymat
+Tabasco
+Flying Goose
+Encona
+Lea & Perrins, lea perrins
+Thai Kitchen
+Mexicana
+# BREAKFAST
+Nutella
+Nesquik
+Cini Minis
+Chocapic
+Corn Flakes, cornflakes
+Kellogg's, kelloggs
+Frosties
+Crunchy Nut
+Special K
+Weetabix
+Cheerios
+Lion
+Fitness
+Mlekołaki
+Sante
+Vitanella
+Jacobs
+Tchibo
+Lavazza
+Segafredo
+Illy
+Dallmayr
+Woseba
+Prima
+Mk Cafe, mk kafe
+Davidoff
+Nescafé, nescafe
+Nescafe Gold
+Douwe Egberts
+Kenco
+Starbucks
+Costa
+Tassimo
+Nespresso
+Dolce Gusto
+Lipton
+Saga
+Minutka
+Teekanne
+Herbapol
+Big-Active, big active
+Dilmah
+Ahmad, ahmad tea
+Twinings
+Yorkshire Tea, yorkshire
+PG Tips
+Tetley
+Loyd
+Irving
+Remsey
+Biofix
+Inka
+Anatol
+Kujawianka
+Puchatek
+Wawel
+Łowicz
+Stovit
+Sądecki Bartnik, sadecki bartnik
+Huzar
+Lyle's, lyles
+# SNACKS
+Milka
+Wedel, E. Wedel
+Wawel
+Goplana
+Terravita
+Wawel Kasztanki, kasztanki
+Ptasie Mleczko, ptasie mleczko
+Michałki, michalki
+Mieszanka Krakowska
+Kinder
+Kinder Bueno, bueno
+Kinder Niespodzianka, kinder surprise
+Ferrero Rocher, ferrero
+Raffaello
+Merci
+Toffifee
+Lindt
+Ritter Sport, ritter
+Toblerone
+Snickers
+Mars
+Twix
+Bounty
+KitKat, kit kat
+Lion
+Princessa
+Grześki, grzeski
+Prince Polo
+Kopiko
+Prince
+Delicje Szampańskie
+Oreo
+Leibniz
+Petitki
+Pieguski
+Jeżyki, jezyki
+BelVita, belvita
+Milano
+Tuc
+Lajkonik
+Beskidzkie
+Lay's, lays
+Lay's Max
+Pringles
+Crunchips
+Doritos
+Cheetos
+Wiejskie Ziemniaczki
+Przysnacki
+Felix
+Haribo
+Nimm2
+Skittles
+M&M's, m&ms, m and ms, eminemsy
+Mentos
+Orbit
+Airwaves
+Wrigley's, wrigleys
+Tic Tac, tictac
+Halls
+Werther's, werthers
+Chupa Chups
+Mamba
+Śnieżka, sniezka
+Bobby Pin
+Cadbury
+Galaxy
+Maltesers
+Walkers
+McVitie's, mcvities
+Digestive
+Hobnobs
+Jaffa Cakes
+Solidarność, solidarnosc
+Kopernik
+Mieszko
+Vobro
+Unitop, unitop
+# DRINKS
+Coca-Cola, coca cola, koka kola
+Pepsi
+Pepsi Max
+Fanta
+Sprite
+7up, seven up
+Mirinda
+Schweppes
+Mountain Dew
+Dr Pepper
+Oshee
+Powerade
+Gatorade
+Red Bull, redbull
+Monster
+Tiger
+Rockstar
+Lipton
+Nestea
+Fuze Tea, fuzetea
+Tymbark
+Kubuś, kubus
+Hortex
+Fortuna
+Riviva
+Cappy
+Dawtona
+Tropicana
+Innocent
+Caprio
+Pysio
+Frugo
+Hellena
+Zbyszko
+Arizona
+Żywiec Zdrój, zywiec zdroj
+Muszynianka
+Cisowianka
+Nałęczowianka, naleczowianka
+Kropla Beskidu
+Staropolanka
+Kryniczanka
+Piwniczanka
+Wielka Pieniawa
+Mama Mia
+Polaris
+Vittel
+Evian
+Perrier
+San Pellegrino, sanpellegrino
+Volvic
+Buxton
+Highland Spring
+Kubuś Waterrr
+Paola
+Herbapol
+Łowicz
+Ribena
+Robinsons
+Vimto
+Lucozade
+Irn-Bru, irn bru
+# ALCOHOL
+Żywiec, zywiec
+Tyskie
+Lech
+Okocim
+Warka
+Perła, perla
+Książęce, ksiazece
+Łomża, lomza
+Harnaś, harnas
+Kasztelan
+Specjal
+Żubr, zubr
+Tatra
+Desperados
+Heineken
+Carlsberg
+Somersby
+Kozel
+Pilsner Urquell
+Budweiser
+Corona
+Stella Artois, stella
+Guinness
+Peroni
+Fortuna
+Ciechan
+Namysłów, namyslow
+Brackie
+Wojak
+Leżajsk, lezajsk
+Piast
+Kustosz
+Amber
+Komes
+Somersby
+Strongbow
+Kopparberg
+Rekorderlig
+Magners
+Żywiec 0, 0
+Lech Free
+Warka
+Tyskie Gronie
+Żubrówka, zubrowka
+Wyborowa
+Soplica
+Żołądkowa Gorzka, zoladkowa gorzka, żołądkowa, zoladkowa
+Absolwent
+Bols
+Pan Tadeusz
+Finlandia
+Smirnoff
+Absolut
+Belvedere
+Chopin
+Sobieski
+Luksusowa
+Lubelska
+Jägermeister, jagermeister
+Jack Daniel's, jack daniels
+Johnnie Walker, johnnie walker
+Jameson
+Ballantine's, ballantines
+Grant's, grants
+Glenfiddich
+Bushmills
+Tullamore Dew, tullamore
+Jim Beam
+Captain Morgan
+Bacardi
+Havana Club
+Malibu
+Gordon's, gordons
+Bombay Sapphire, bombay
+Beefeater
+Tanqueray
+Hendrick's, hendricks
+Baileys
+Amaretto
+Martini
+Cinzano
+Campari
+Aperol
+Carlo Rossi
+Gallo
+Jacob's Creek, jacobs creek
+Yellow Tail
+Freixenet
+Fresco
+Dorato
+Martini Asti
+Cin&Cin, cin cin
+Bacardi Breezer
+Somersby
+# HOUSEHOLD
+Persil
+Ariel
+Vizir
+Bryza
+proszek E
+Dosia
+Vanish
+Lenor
+Silan
+Coccolino
+Perwoll
+Woolite
+Ace
+Domestos
+Cif
+Ajax
+Mr. Proper, mr proper, mister proper
+Tytan
+Pronto
+Sidolux
+General Fresh
+Frosch
+Ludwik
+Fairy
+Pur
+Somat
+Finish
+Calgon
+Ambi Pur, ambipur
+Brise
+Glade
+Air Wick, airwick
+Harpic
+Vileda
+Spontex
+York
+Paclan
+Jan Niezbędny, jan niezbedny
+Stella Pack
+Foxy
+Zewa
+Kleenex
+Tempo
+Cleanic
+Andrex
+Duracell
+Energizer
+GP
+Varta
+Philips
+Osram
+Raid
+Mugga
+Brita
+Dafi
+Fairy Platinum
+Bonux
+Biały Jeleń, bialy jelen
+Pollena
+Dettol
+Fairy
+Persil
+Ariel
+# PERSONAL
+Nivea
+Dove
+Rexona
+Axe
+Old Spice
+Adidas
+Fa
+Palmolive
+Garnier
+L'Oréal, loreal, l'oreal
+Head & Shoulders, head and shoulders, head shoulders
+Pantene
+Elseve
+Schauma
+Gliss
+Syoss
+Timotei
+Herbal Essences
+Wella
+Taft
+Gillette
+Wilkinson
+Venus
+Bic
+Colgate
+Blend-a-med, blendamed, blend a med
+Sensodyne
+Elmex
+Aquafresh
+Parodontax
+Oral-B, oral b, oralb
+Listerine
+Lacalut
+Always
+Naturella
+Bella
+Tampax
+O.B., ob
+Durex
+Ziaja
+Eveline
+Bielenda
+Soraya
+Lirene
+Tołpa, tolpa
+Cetaphil
+CeraVe, cerave
+La Roche-Posay, la roche posay
+Vichy
+Avène, avene
+Bioderma
+Neutrogena
+Vaseline
+Carmex
+Tisane
+Isana
+Balea
+Alterra
+Joanna
+Barwa
+Luksja
+Protex
+Biały Jelen
+Johnson's, johnsons
+Maybelline
+Rimmel
+Max Factor
+Bourjois
+Wibo
+Golden Rose
+Inglot
+Essence
+Catrice
+Rossmann
+Hebe
+Apap
+Ibuprom
+Nurofen
+Panadol
+Gripex
+Theraflu
+Fervex
+Rutinoscorbin
+Cerutin
+Vitrum
+Centrum
+Plusssz, plusz
+Magne B6, magne
+Asmag
+Acatar
+Sudafed
+Strepsils
+Tantum Verde
+Neo-Angin, neo angin
+Septolete
+Otrivin
+Nasivin
+Xylometazolin
+Stoperan
+Smecta
+Rennie
+Manti
+Bepanthen
+Alantan
+Octenisept
+Altacet
+Voltaren
+Fenistil
+Lactovaginal
+Trilac
+Acidolac
+Lakcid
+Enterol
+Duphalac
+Gaviscon
+No-Spa, nospa
+Ketonal
+Solpadeine
+Calpol
+Lemsip
+Beechams
+# BABY
+Pampers
+Huggies
+Dada
+Bambino
+Babydream
+Lupilu
+Bebiko
+Bebilon
+Nutricia
+NAN
+Humana
+Hipp
+Gerber
+BoboVita, bobovita
+Nestlé Baby, nestle baby
+Kubuś baby
+Bobo Frut
+Canpol
+Avent
+Tommee Tippee
+Lovi
+Mustela
+Johnson's Baby, johnsons baby
+Sudocrem
+Aptamil
+Cow & Gate, cow and gate
+Ella's Kitchen, ellas kitchen
+# PETS
+Whiskas
+Felix
+Sheba
+Gourmet
+Purina
+Pro Plan
+Friskies
+Kitekat
+Pedigree
+Chappi
+Royal Canin
+Brit
+Josera
+Animonda
+Cesar
+Dreamies
+Catsan
+Benek
+Vitakraft
+Tetra
+Frontline
+Bravecto
+Advantix
+Butcher's, butchers
+Bakers
+Winalot
+Iams
+Hill's, hills
+
+# Shop own brands (Biedronka, Lidl, Carrefour, E.Leclerc, Stokrotka, Żabka, Kaufland, Aldi, Rossmann, Dino)
+# DAIRY
+Mleczna Dolina
+Światowid, swiatowid
+Fruvita
+Go Active
+Pilos
+Milbona
+Deska Serów, deska serow
+Eridanous
+Milsani
+Pâturages, paturages
+# MEAT
+Mleczna Dolina
+Kraina Wędlin
+Kraina Mięs, kraina miesa
+Pikok
+K-Purland, k purland
+O!Mięso, o mieso, omięso
+Agro Rydzyna
+Polska Gościna, polska goscina
+# FISH
+Golden Seafood
+Nautica
+Top Fish
+# BAKERY
+Piekarnia w sercu Lidla
+Cukiernia Lidla
+Chabrior
+# FROZEN
+Donatello
+Freshona
+Gelatelli
+# CHILLED
+Donatello
+Vital Fresh
+Swojska Chata
+Pyszny Obiadek
+Go Vege
+Szamamm, szamam
+Maczfit
+Plant Hunter
+greenGo, green go
+Chef Select
+Vemondo
+Sensation Vegetal
+K-take it veggie, k take it veggie
+# PANTRY
+Pastani
+Tomatini
+Nasza Spiżarnia, nasza spizarnia
+Vitanella
+Freshona
+Combino
+Belbake
+Vitasia
+Italiamo
+Baresa
+Alesto
+# SPICES
+Kania
+# BREAKFAST
+Cafe d'Or, cafe dor, kafe dor
+Delta Q, delta
+Vitanella
+Crownfield
+Bellarom
+Lord Nelson
+Jafaden
+# SNACKS
+TopChips, top chips
+Magnetic
+Bonitki
+Meltié, meltie
+Słodka Kraina, slodka kraina
+Fin Carré, fin carre
+Alesto
+Sondey
+Favorina
+Mister Choc
+Snack Day
+J.D. Gross, jd gross
+Moser Roth
+Tomcio Paluch
+Dobra Karma
+Good Mood
+Foodini
+Haps
+Délisse, delisse
+Go Active
+# DRINKS
+Polaris
+Cola Original
+Vital Fresh
+Solevita
+Freeway
+Saguaro
+Wycisk
+Fill&Chill, fill and chill, fill chill
+# ALCOHOL
+Argus
+Perlenbacher
+# HOUSEHOLD
+W5
+Formil
+Floralys
+Carrefour Expert
+Domol
+Facelle
+# PERSONAL
+Cien
+BeBeauty, be beauty, be beauty care
+Niuqi
+Dentalux
+Altapharma
+Prokudent
+Sun Ozon
+Facelle
+Isana
+# BABY
+Dada
+Lupilu
+Babydream
+# PETS
+Kitty
+activpet, activ pet
+Dla Pupila
+Coshida
+Orlando
+Winston
+# ANY
+Carrefour Classic
+Carrefour Extra
+Carrefour Essential
+Carrefour Bio
+Carrefour Sensation
+Carrefour
+Simpl
+Marque Repère, marque repere, mark reper
+Eco+, eco plus, eko plus
+Delito
+K-Classic, k classic, k klasik
+K-Bio, k bio
+Kaufland
+Auchan
+Delikate
+Deluxe
+Kuchnia Lidla
+Eccellente
+Doceń Polskie, docen polskie
+Gut Bio
+Biedronka
+Lidl
+Leclerc, leklerk
+Stokrotka
+Żabka, zabka
+
+# Non-food brands sold in Poland
+# PERSONAL
+Ziaja
+Eveline
+Bielenda
+Soraya
+Tołpa, tolpa
+Dr Irena Eris, irena eris
+Inglot
+Wibo
+Lirene
+Joanna
+Barwa
+Cztery Pory Roku
+Alterra
+Isana
+Rival de Loop, rival de lup
+Facelle
+Pharmaceris
+AA Cosmetics
+Nacomi
+Resibo
+Anwen
+Kallos
+Venita
+Golden Rose
+Eveline Cosmetics
+Nivea Men
+Blend-a-med, blend a med
+Elmex Sensitive
+Lacalut
+Gillette Mach3, mach3
+Bic Flex
+Naturella
+# HOUSEHOLD
+Domol
+Ludwik
+Pollena
+Cleanic
+Sidolux
+Tytan
+Yplon
+Lakma
+Jan Niezbędny, jan niezbedny
+Stella Pack
+Paclan
+Anna Zaradna
+Dzidziuś, dzidzius
+# HEALTH
+Apap
+Ibuprom
+Gripex
+Rutinoscorbin
+Polopiryna
+Ketonal
+Scorbolamid
+Fervex
+Theraflu
+Neosine
+Sinupret
+Acatar
+Xylometazolin
+Stoperan
+Smecta
+Espumisan
+Linomag
+Altacet
+Octenisept
+Tantum Verde
+Cholinex
+Neo-Angin, neoangin
+Magne B6, magne b6
+Vigantoletten, vigantol
+Devikap
+Pikovit
+Multi-Tabs, multitabs
+Zdrovit
+Olimp
+Doppelherz
+Swanson
+Bayer Aspirin, aspiryna bayer
+Opokan
+Diclac
+Aviomarin
+Lakcid
+Trilac
+Dicoflor
+Enterol
+Hascovir
+Aflofarm
+Polpharma
+Hasco
+Herbapol
+# BABY
+Bobini
+Bambino
+Bebiko
+BoboVita, bobovita
+Nutricia
+Humana
+Lovi
+Canpol, canpol babies
+Dada
+Lupilu
+Toujours
+Babydream
+Sudocrem
+Oillan
+Linomag Baby
+Mustela
+Emolium
+Atoperal
+# PETS
+Dolina Noteci
+Benek
+Cat's Best, cats best
+Super Benek
+Chappi
+Kitekat
+Fitmin
+Sanabelle
+Animonda Carny, carny
+Karmeo
+Perfect Fit
+Butcher's
+Zolux
+# HOME
+Ambition
+Galicja
+Berlinger Haus
+Gerlach
+Florentyna
+Altom
+Krosno
+Ćmielów, cmielow
+Lubiana
+Wawel Porcelana
+Polskie Szkło
+Bolesławiec, boleslawiec
+Fuchs
+Kingoff
+Kinghoff
+Klausberg
+Cookini
+Smukee
+Lamart
+Jysk
+Agata
+Black Red White, brw
+Dekoria
+Westwing
+# DIY
+Śnieżka, sniezka
+Dekoral
+Tikkurila
+Beckers
+Magnat
+Sadolin
+Drewnochron
+Vidaron
+Altax
+Bondex
+Hammerite
+Atlas kleje
+Ceresit
+Knauf
+Kreisel
+Baumit
+Weber Saint-Gobain
+Megarum
+Dolina Nidy
+Franspol
+Den Braven
+Tytan Professional
+Topex
+Yato
+Graphite
+Neo Tools
+Verto
+Dedra
+Stalco
+Sthor
+Fieldmann
+Niteo Tools
+Mar-Pol, marpol
+Scheppach
+Parkside
+Lux Tools, lux tools
+Erbauer
+Macallister
+Brennenstuhl
+Kontakt-Simon
+Ospel
+Hager
+Legrand
+Schneider
+Spectrum LED
+Kanlux
+Activejet
+# GARDEN
+Cellfast
+Bradas
+Florovit
+Substral Osmocote, osmocote
+Biopon
+Agrecol
+Hollas
+Kronen
+Toro
+Vilmorin
+PNOS
+Torseed
+Legutko
+Prosperplast
+Dajar
+Ogród Start, ogrod start
+Landmann
+Kamino
+# ELECTRONICS
+Kruger&Matz, kruger matz, kruger and matz
+Manta
+Tracer
+Natec
+Genesis
+Modecom
+Goclever
+Vakoss
+Amica
+Zelmer
+Eldom
+MPM
+Łucznik, lucznik
+Ravanson
+Camry
+Adler
+Esperanza
+Media-Tech, media tech
+Hama
+Vivanco
+Unitek
+Sencor
+Teesa
+Mesko
+Gotze & Jensen
+Hykker
+Silvercrest
+Ernesto
+Livarno
+# OFFICE
+Herlitz
+Interdruk
+Top 2000, top2000
+Bambino Plastelina
+Kreska
+St. Majewski, majewski
+Penmate
+Donau
+Titanum
+Starpak
+Unipap
+Coolpack
+Strigo
+Happy Color
+# CLOTHES
+Reserved
+Cropp
+Mohito
+Sinsay
+4F
+Big Star
+Wólczanka, wolczanka
+Vistula
+Bytom
+Gino Rossi
+Wittchen
+Ochnik
+Lasocki
+Lancerto
+Pako Lorente
+Esotiq
+Henderson
+Cornette
+Gatta
+Lupo Line
+Esmara
+Livergy
+Lupilu
+Pepperts
+Crivit
+Martes Sport
+# TOYS
+Trefl
+Alexander
+Granna
+Wader
+Smily Play
+Dumel
+Cobi
+Adamigo
+Tactic
+Egmont
+Kapitan Nauka
+CzuCzu, czuczu
+Mega Bloks
+Zabawki Polesie, polesie
+Playtive
+# AUTO
+Orlen Oil, orlen oil
+Lotos olej
+Moje Auto
+Boll
+Turtle Wax
+Sonax
+Holts
+Amtra
+Carlson
+Bosch Car Service
+
+# Added for receipt lines in Clever Budget.
+# DAIRY
+Finuu
+Fantazja
+Rycki Edam, rycki
+# FISH
+Lisner
+# MEAT
+Krakus
+Zielone Fermy
+# PERSONAL
+Dove
+BodyClub, body club
+# HOUSEHOLD
+Lenor

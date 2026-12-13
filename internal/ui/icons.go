@@ -15,6 +15,8 @@ var ownIcons = map[string]string{
 	"bank": `<path fill="#2e3436" d="M8 1 1 4.5V6h14V4.5zM2.5 7h2v5.5h-2zM7 7h2v5.5H7zM11.5 7h2v5.5h-2zM1 13.5h14V15H1z"/>`,
 	// a price tag
 	"tag": `<path fill="#2e3436" fill-rule="evenodd" d="M1.5 2.5a1 1 0 0 1 1-1H8l6.6 6.6a1 1 0 0 1 0 1.4l-5.1 5.1a1 1 0 0 1-1.4 0L1.5 8zM4.75 6.25a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/>`,
+	// a receipt with a torn bottom edge and lines
+	"receipt": `<path fill="#2e3436" fill-rule="evenodd" d="M3 1h10v14l-1.67-1.25L9.67 15 8 13.75 6.33 15l-1.66-1.25L3 15zM5 4h6v1H5zm0 2.5h6v1H5zM5 9h4v1H5z"/>`,
 	// a piggy bank
 	"piggy": `<path fill="#2e3436" fill-rule="evenodd" d="M3 4.2 2.6 2l2.3 1.3A6.5 6.5 0 0 1 7.5 3h2c2.5 0 4.4 1.6 4.9 3.6h.6v3h-1.1a4.7 4.7 0 0 1-1.4 1.7V14H10v-1.4H6.5V14H4v-2.1A4.4 4.4 0 0 1 2 8.3c0-1.6.4-3 1-4.1zM6 4.6h3v1H6zM10.8 6.4a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z"/>`,
 }
