@@ -3,6 +3,7 @@ package ui
 import (
 	"errors"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/diamondburned/gotk4-adwaita/pkg/adw"
@@ -82,19 +83,11 @@ func (w *Window) banksPage() gtk.Widgetter {
 			counted := false
 			for _, a := range byBank[name] {
 				a := a
-				e := adw.NewEntryRow()
-				e.SetTitle(groups(a.IBAN) + " · " + payments(a.Payments))
-				e.SetText(a.Label)
-				e.SetShowApplyButton(true)
-				e.ConnectApply(func() { w.fail("Nie udało się zapisać", w.b.SetAccountLabel(a.UID, e.Text())) })
-				if a.Balance != nil {
-					e.AddSuffix(number(moneyIn(*a.Balance, a.Currency)))
-					if a.Currency == "PLN" {
-						total += *a.Balance
-						counted = true
-					}
+				g.Add(w.accountRow(a))
+				if a.Balance != nil && a.Currency == "PLN" {
+					total += *a.Balance
+					counted = true
 				}
-				g.Add(e)
 			}
 			if counted && len(byBank[name]) > 1 {
 				g.SetHeaderSuffix(number(money(total), "dim-label"))
@@ -270,4 +263,166 @@ func (w *Window) FinishLogin(reply string) bool {
 		return err
 	})
 	return true
+}
+
+// accountRow is an account with what tells it apart: the bank's product, whose it is, what it pays for.
+// A click opens the account: its name, details and last payments.
+func (w *Window) accountRow(a budget.Account) gtk.Widgetter {
+	r := adw.NewActionRow()
+	r.SetTitle(a.Label)
+	r.SetSubtitle(strings.Join(accountLines(a), "\n"))
+	r.SetSubtitleLines(2)
+	if a.Balance != nil {
+		r.AddSuffix(number(moneyIn(*a.Balance, a.Currency)))
+	}
+	edit := iconButton("document-edit-symbolic", "Nazwij i zobacz szczegóły", func() { w.openAccount(a) })
+	edit.AddCSSClass("flat")
+	r.AddSuffix(edit)
+	r.SetActivatable(true)
+	r.ConnectActivated(func() { w.openAccount(a) })
+	return r
+}
+
+// accountLines describe an account in two lines: what it is, then how it is used.
+func accountLines(a budget.Account) []string {
+	var what []string
+	if a.Product != "" {
+		what = append(what, pretty(a.Product))
+	}
+	// Leave out what the account's name says already: the made-up one has the number and the owner.
+	owner := prettyName(a.Name)
+	if f := strings.Fields(strings.ToLower(owner)); len(f) > 0 && !strings.Contains(strings.ToLower(a.Label), f[0]) {
+		what = append(what, owner)
+	}
+	what = append(what, a.Currency)
+	if !strings.Contains(a.Label, last4(a.IBAN)) {
+		what = append(what, "…"+last4(a.IBAN))
+	}
+	use := payments(a.Payments)
+	if a.Last != "" {
+		use += ", ostatnia " + day(a.Last)
+	}
+	if len(a.MostPaid) > 0 {
+		use += " · najczęściej: " + strings.Join(a.MostPaid[:min(3, len(a.MostPaid))], ", ")
+	}
+	return []string{strings.Join(what, " · "), use}
+}
+
+func last4(s string) string {
+	if len(s) > 4 {
+		return s[len(s)-4:]
+	}
+	return s
+}
+
+// pretty writes a product the bank gives in capitals as a sentence: "RACHUNEK BIEŻĄCY" is "Rachunek bieżący",
+// "MASTERCARD ME" is "Mastercard ME" (brands keep their capital, short words stay in capitals).
+func pretty(s string) string { return recase(s, false) }
+
+// prettyName writes a name the bank gives in capitals with a capital on every word: "Zakład Wyrobów Internetowych".
+func prettyName(s string) string { return recase(s, true) }
+
+func recase(s string, everyWord bool) string {
+	if strings.ToUpper(s) != s {
+		return s
+	}
+	brands := map[string]string{"mastercard": "Mastercard", "visa": "Visa", "maestro": "Maestro", "blik": "BLIK"}
+	words := strings.Fields(strings.ToLower(s))
+	for i, w := range words {
+		switch {
+		case brands[w] != "":
+			words[i] = brands[w]
+		case len([]rune(w)) <= 2 && i > 0 && !everyWord:
+			words[i] = strings.ToUpper(w)
+		case i == 0 || everyWord:
+			r := []rune(w)
+			words[i] = strings.ToUpper(string(r[0])) + string(r[1:])
+		}
+	}
+	return strings.Join(words, " ")
+}
+
+// openAccount is an account's window: its name to change, everything the bank says about it, where it pays most
+// and its last payments.
+func (w *Window) openAccount(a budget.Account) {
+	naming := group("Nazwa")
+	name := adw.NewEntryRow()
+	name.SetTitle("Twoja nazwa (widać ją przy płatnościach)")
+	if a.Named {
+		name.SetText(a.Label)
+	} else {
+		naming.SetDescription("Teraz: " + a.Label)
+	}
+	name.SetShowApplyButton(true)
+	naming.Add(name)
+	if a.Named {
+		naming.SetHeaderSuffix(button("Przywróć domyślną", func() {
+			if !w.fail("Nie udało się zapisać", w.b.SetAccountLabel(a.UID, "")) {
+				w.toast("Przywrócono domyślną nazwę")
+				w.refresh()
+			}
+		}, "flat"))
+	}
+
+	about := group("Co podaje bank")
+	add := func(label, value string) {
+		if strings.TrimSpace(value) != "" {
+			about.Add(property(label, value))
+		}
+	}
+	add("Bank", a.Bank)
+	add("Produkt", pretty(a.Product))
+	add("Właściciel", prettyName(a.Name))
+	add("Rodzaj", map[string]string{"PRIV": "prywatne", "ORGA": "firmowe"}[a.Usage])
+	add("Waluta", a.Currency)
+	add("Numer konta", groups(a.IBAN))
+	if a.Balance != nil {
+		add("Saldo", moneyIn(*a.Balance, a.Currency))
+	}
+	use := payments(a.Payments)
+	if a.Last != "" {
+		use += ", ostatnia " + day(a.Last)
+	}
+	add("Płatności", use)
+	add("Najczęściej płaci", strings.Join(a.MostPaid, ", "))
+
+	recent := group("Ostatnie płatności")
+	rows, err := w.b.Rows(budget.Filter{Account: a.UID})
+	if err != nil {
+		recent.SetDescription(err.Error())
+	}
+	if len(rows) == 0 && err == nil {
+		recent.SetDescription("Na tym koncie nie ma jeszcze płatności.")
+	}
+	var d *adw.Dialog
+	for _, p := range rows[:min(10, len(rows))] {
+		p := p
+		who := p.Payee
+		if who == "" {
+			who = p.Counterparty
+		}
+		r := row(who, day(p.Date)+" · "+strings.TrimSpace(p.Description))
+		r.SetSubtitleLines(1)
+		amount := number(signed(p.Amount, p.Currency))
+		if p.Amount > 0 {
+			amount.AddCSSClass("positive")
+		}
+		r.AddSuffix(amount)
+		r.SetActivatable(true)
+		r.ConnectActivated(func() { d.Close(); w.openPayment(p.ID) })
+		recent.Add(r)
+	}
+	if len(rows) > 10 {
+		recent.Add(link("Wszystkie płatności z tego konta", payments(len(rows)), func() {
+			d.Close()
+			w.paymentsOf(budget.Filter{Account: a.UID})
+		}))
+	}
+	d = w.dialog(a.Label, 640, naming, about, recent)
+	name.ConnectApply(func() {
+		if !w.fail("Nie udało się zapisać", w.b.SetAccountLabel(a.UID, name.Text())) {
+			w.toast("Zapisano nazwę")
+			d.SetTitle(name.Text())
+		}
+	})
 }

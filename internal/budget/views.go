@@ -1,6 +1,7 @@
 package budget
 
 import (
+	"database/sql"
 	"fmt"
 	"sort"
 	"strconv"
@@ -53,16 +54,20 @@ func (b *Budget) Categories() ([]CategoryInfo, error) {
 
 // Account is an account as the UI shows it.
 type Account struct {
-	UID      string `json:"uid"`
-	Bank     string `json:"bank"`
-	Name     string `json:"name"`
-	Label    string `json:"label"`
-	IBAN     string `json:"iban"`
-	Currency string `json:"currency"`
-	Balance  *int64 `json:"balance"`
-	Product  string `json:"product"`
-	Session  string `json:"session"`
-	Payments int    `json:"payments"`
+	UID      string   `json:"uid"`
+	Bank     string   `json:"bank"`
+	Name     string   `json:"name"`
+	Label    string   `json:"label"`
+	IBAN     string   `json:"iban"`
+	Currency string   `json:"currency"`
+	Balance  *int64   `json:"balance"`
+	Product  string   `json:"product"`
+	Session  string   `json:"session"`
+	Payments int      `json:"payments"`
+	Usage    string   `json:"usage"`    // PRIV or ORGA, when the bank says
+	Named    bool     `json:"named"`    // the user named it
+	Last     string   `json:"last"`     // its newest payment's day, "2026-12-01"
+	MostPaid []string `json:"mostPaid"` // the payees it pays most often, the most first
 }
 
 func (b *Budget) Accounts() ([]Account, error) {
@@ -71,7 +76,8 @@ func (b *Budget) Accounts() ([]Account, error) {
 		return nil, err
 	}
 	rows, err := b.db.Query(`SELECT uid, bank, name, iban, currency, balance, COALESCE(label, ''), label IS NOT NULL, product, session_id,
-		(SELECT COUNT(*) FROM payment p WHERE p.account = a.uid) FROM account a ORDER BY bank, uid`)
+		(SELECT COUNT(*) FROM payment p WHERE p.account = a.uid), usage, (SELECT MAX(day) FROM payment p WHERE p.account = a.uid)
+		FROM account a ORDER BY bank, uid`)
 	if err != nil {
 		return nil, err
 	}
@@ -81,8 +87,12 @@ func (b *Budget) Accounts() ([]Account, error) {
 		var a Account
 		var label string
 		var labelled bool
-		if err := rows.Scan(&a.UID, &a.Bank, &a.Name, &a.IBAN, &a.Currency, &a.Balance, &label, &labelled, &a.Product, &a.Session, &a.Payments); err != nil {
+		var last sql.NullInt64
+		if err := rows.Scan(&a.UID, &a.Bank, &a.Name, &a.IBAN, &a.Currency, &a.Balance, &label, &labelled, &a.Product, &a.Session, &a.Payments, &a.Usage, &last); err != nil {
 			return nil, err
+		}
+		if last.Valid {
+			a.Last = logic.Day(last.Int64).String()
 		}
 		payer := ""
 		if k := h.UserOf(a.Bank); k != "" {
@@ -95,10 +105,21 @@ func (b *Budget) Accounts() ([]Account, error) {
 		a.Label = logic.AccountLabel(a.Bank, a.Name, a.IBAN, a.Currency, payer)
 		if labelled && label != "" {
 			a.Label = label
+			a.Named = true
 		}
 		out = append(out, a)
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	rows.Close()
+	for i := range out {
+		if out[i].MostPaid, err = b.strings(`SELECT payee FROM payment WHERE account = ? AND amount < 0 AND payee <> ''
+			GROUP BY payee_key ORDER BY COUNT(*) DESC, MAX(day) DESC LIMIT 4`, out[i].UID); err != nil {
+			return nil, err
+		}
+	}
+	return out, nil
 }
 
 // SetAccountLabel names an account; "" goes back to the made-up name.
