@@ -5,6 +5,7 @@ Running list of requested work. Requests that come in while another task is in p
 ## In progress
 
 ## To do
+- Banki: group the accounts list by bank.
 - Not ported yet from Clever Budget: receipts and shop apps, e-mail receipts, AI category ideas, places (OSM),
   insights, importing the phone app's data.
 

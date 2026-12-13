@@ -4,6 +4,7 @@ import (
 	"context"
 	"html"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/diamondburned/gotk4-adwaita/pkg/adw"
@@ -307,8 +308,57 @@ func later[T any](work func() (T, error), done func(T, error)) {
 	}()
 }
 
+// launch opens a web address in the browser chosen in the app (Banki), or else the system's default one.
 func (w *Window) launch(uri string) {
+	if id := w.b.Setting("browser"); id != "" {
+		for _, a := range browsers() {
+			if a.ID() == id {
+				w.fail("Nie udało się otworzyć", a.LaunchURIs([]string{uri}, nil))
+				return
+			}
+		}
+	}
 	w.fail("Nie udało się otworzyć", gio.AppInfoLaunchDefaultForURI(uri, nil))
+}
+
+// browsers are the installed apps that open web addresses, by name.
+func browsers() []*gio.AppInfo {
+	all := gio.AppInfoGetAllForType("x-scheme-handler/https")
+	slices.SortFunc(all, func(a, b *gio.AppInfo) int { return polish(a.DisplayName(), b.DisplayName()) })
+	return all
+}
+
+// browserChoice picks the browser web addresses open in: the system's default, or one of the installed ones.
+func (w *Window) browserChoice() *adw.ComboRow {
+	all := browsers()
+	labels := []string{"Domyślna"}
+	if d := gio.AppInfoGetDefaultForURIScheme("https"); d != nil {
+		labels[0] += " (" + d.DisplayName() + ")"
+	}
+	at := 0
+	seen := map[string]int{}
+	for _, a := range all {
+		seen[a.DisplayName()]++
+	}
+	for i, a := range all {
+		name := a.DisplayName()
+		if seen[name] > 1 { // installed twice, e.g. as a Flatpak too
+			name += " (" + strings.TrimSuffix(a.ID(), ".desktop") + ")"
+		}
+		labels = append(labels, name)
+		if a.ID() == w.b.Setting("browser") {
+			at = i + 1
+		}
+	}
+	r := choice("Otwieraj w przeglądarce", labels, at, func(i int) {
+		id := ""
+		if i > 0 {
+			id = all[i-1].ID()
+		}
+		w.fail("Nie udało się zapisać", w.b.SaveSetting("browser", id))
+	})
+	r.SetSubtitle("Tu logujesz się do banku")
+	return r
 }
 
 func (w *Window) readFile(title, pattern string, f func(name string, data []byte)) {

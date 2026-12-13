@@ -22,6 +22,8 @@ func (w *Window) settings() {
 		w.b.SaveSetting("theme", themes[i])
 	}))
 
+	look.Add(w.browserChoice())
+
 	budgets := group("Budżety miesięczne")
 	budgets.SetDescription("Ile chcesz wydawać miesięcznie na kategorię. Puste: bez budżetu.")
 	have, _ := w.b.BudgetList()

@@ -82,52 +82,59 @@ func (w *Window) banksPage() gtk.Widgetter {
 
 	if ready {
 		g := group("Połącz bank")
-		g.SetDescription("Zaloguj się w przeglądarce. Bank przekieruje cię na adres, który się nie otworzy: skopiuj go i wklej niżej.")
+		g.SetDescription("Zaloguj się w przeglądarce. Potem przeglądarka sama otworzy Skarbonkozaura (za pierwszym razem zapyta, czy może). Gdyby to nie zadziałało, wklej niżej adres ze strony, na której skończyłeś.")
 		drop := gtk.NewDropDownFromStrings([]string{"Wczytuję banki…"})
 		drop.SetSensitive(false)
 		drop.SetEnableSearch(true)
-		var names []string
-		later(w.b.Banks, func(banks []bank.Aspsp, err error) {
-			if err != nil {
-				drop.SetModel(gtk.NewStringList([]string{"Nie udało się wczytać banków"}))
-				w.b.Log("Banki: %v", err)
-				return
+		drop.SetExpression(gtk.NewPropertyExpression(gtk.GTypeStringObject, nil, "string"))
+		drop.SetSearchMatchMode(gtk.StringFilterMatchModeSubstring)
+		show := func() {
+			drop.SetModel(gtk.NewStringList(w.bankNames))
+			if i := slices.Index(w.bankNames, w.bankPick); i >= 0 {
+				drop.SetSelected(uint(i))
 			}
-			for _, a := range banks {
-				names = append(names, a.Name)
-			}
-			slices.SortFunc(names, polish)
-			drop.SetModel(gtk.NewStringList(names))
 			drop.SetSensitive(true)
-		})
+			drop.NotifyProperty("selected", func() {
+				if i := int(drop.Selected()); i < len(w.bankNames) {
+					w.bankPick = w.bankNames[i]
+				}
+			})
+		}
+		if w.bankNames != nil {
+			show()
+		} else { // once a run: the list comes from Enable Banking
+			later(w.b.Banks, func(banks []bank.Aspsp, err error) {
+				if err != nil {
+					drop.SetModel(gtk.NewStringList([]string{"Nie udało się wczytać banków"}))
+					w.b.Log("Banki: %v", err)
+					return
+				}
+				names := []string{}
+				for _, a := range banks {
+					names = append(names, a.Name)
+				}
+				slices.SortFunc(names, polish)
+				w.bankNames = names
+				show()
+			})
+		}
 		pick := row("Bank", "")
 		drop.SetVAlign(gtk.AlignCenter)
 		pick.AddSuffix(drop)
 		pick.AddSuffix(button("Zaloguj", func() {
-			if i := int(drop.Selected()); i < len(names) {
-				w.login(names[i])
+			if i := int(drop.Selected()); i < len(w.bankNames) {
+				w.login(w.bankNames[i])
 			}
 		}, "suggested-action"))
 		g.Add(pick)
+		g.Add(w.browserChoice())
 		back := adw.NewEntryRow()
-		back.SetTitle("Adres, na który przekierował bank")
+		back.SetTitle("Adres ze strony po zalogowaniu (gdy aplikacja się nie otworzy)")
 		back.SetShowApplyButton(true)
 		back.ConnectApply(func() {
-			session, err := w.b.FinishAuth(back.Text())
-			var none budget.NoAccountsError
-			if errors.As(err, &none) {
-				w.fail("Bank nie dał dostępu do żadnego konta", errors.New("W panelu Enable Banking sprawdź, czy aplikacja ma podpięte twoje konta, i zaloguj się jeszcze raz."))
-				return
+			if w.FinishLogin(back.Text()) {
+				back.SetText("")
 			}
-			if w.fail("Nie udało się połączyć", err) {
-				return
-			}
-			back.SetText("")
-			w.toast("Połączono. Pobieram płatności…")
-			w.background("Pobieram płatności", func() error {
-				_, err := w.b.Sync(session, true)
-				return err
-			})
 		})
 		g.Add(back)
 		parts = append(parts, g)
@@ -206,7 +213,7 @@ func (w *Window) login(name string) {
 		return
 	}
 	w.launch(u)
-	w.toast("Po zalogowaniu wklej adres z przeglądarki w „Połącz bank”")
+	w.toast("Zaloguj się w przeglądarce: potem wrócisz tutaj")
 }
 
 // groups writes an account number in fours, as banks print it.
@@ -219,4 +226,25 @@ func groups(iban string) string {
 		out += string(r)
 	}
 	return out
+}
+
+// FinishLogin finishes logging in to a bank with its reply (the address it sent the browser to: pasted, or opened
+// as skarbonkozaur://callback?code=...), then fetches the bank's payments. It says if it worked.
+func (w *Window) FinishLogin(reply string) bool {
+	session, err := w.b.FinishAuth(reply)
+	var none budget.NoAccountsError
+	if errors.As(err, &none) {
+		w.fail("Bank nie dał dostępu do żadnego konta", errors.New("W panelu Enable Banking sprawdź, czy aplikacja ma podpięte twoje konta, i zaloguj się jeszcze raz."))
+		return false
+	}
+	if w.fail("Nie udało się połączyć", err) {
+		return false
+	}
+	w.toast("Połączono. Pobieram płatności…")
+	w.show("banks")
+	w.background("Pobieram płatności", func() error {
+		_, err := w.b.Sync(session, true)
+		return err
+	})
+	return true
 }

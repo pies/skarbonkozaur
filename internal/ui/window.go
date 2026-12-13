@@ -29,13 +29,15 @@ type Window struct {
 	searches map[string]string // what each list is searched for
 	sorts    map[string]sorted // and how it is sorted
 
-	month    logic.Month     // shown on the month page
-	person   string          // whose spending is shown; "" everyone's
-	unfolded map[string]bool // categories open on the month page
-	filter   budget.Filter   // of the payments page
-	skipped  map[string]bool // payees skipped in sort-out, until the app closes
-	working  string          // long work going on, for the status line
-	pending  glib.SourceHandle
+	month     logic.Month     // shown on the month page
+	person    string          // whose spending is shown; "" everyone's
+	unfolded  map[string]bool // categories open on the month page
+	filter    budget.Filter   // of the payments page
+	skipped   map[string]bool // payees skipped in sort-out, until the app closes
+	working   string          // long work going on, for the status line
+	bankNames []string        // banks that can be connected, fetched once
+	bankPick  string          // the bank chosen in the list
+	pending   glib.SourceHandle
 }
 
 // New makes the window.
@@ -94,17 +96,17 @@ func New(app *adw.Application, b *budget.Budget) *Window {
 	})
 	w.AddController(keys)
 
-	var last time.Time
 	b.Changed = func(what string) {
 		glib.IdleAdd(func() {
 			w.showStatus()
-			if what == "sync" || what == "log" || what == "status" {
-				// Fetches report often: the page follows at most every few seconds.
-				if time.Since(last) < 3*time.Second {
-					return
-				}
+			switch {
+			case what == "sync" || what == "log" || what == "status":
+				// Progress is in the status line. The page follows when the fetch saves payments.
+				return
+			case w.stack.VisibleChildName() == "banks" && what != "banks":
+				// The banks page shows nothing that payments change; building it again would close its lists.
+				return
 			}
-			last = time.Now()
 			w.soon()
 		})
 	}

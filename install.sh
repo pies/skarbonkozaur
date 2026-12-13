@@ -14,12 +14,15 @@ cat > "$data/applications/local.pies.Skarbonkozaur.desktop" <<DESKTOP
 Name=Skarbonkozaur
 Comment=Dokąd idą pieniądze: płatności z banków, kategorie, budżety
 Keywords=skarbonkozaur;budżet;wydatki;bank;budget;expenses;
-Exec="$here/skarbonkozaur"
+Exec="$here/skarbonkozaur" %U
 Icon=local.pies.Skarbonkozaur
 Type=Application
 Categories=GNOME;GTK;Office;Finance;
 StartupNotify=true
+MimeType=x-scheme-handler/skarbonkozaur;
 DESKTOP
 gtk-update-icon-cache -f -t -q "$data/icons/hicolor" 2>/dev/null || true
 update-desktop-database -q "$data/applications" 2>/dev/null || true
+# Bank logins come back as skarbonkozaur:// addresses.
+xdg-mime default local.pies.Skarbonkozaur.desktop x-scheme-handler/skarbonkozaur 2>/dev/null || true
 echo "Installed. Start Skarbonkozaur from the app grid."

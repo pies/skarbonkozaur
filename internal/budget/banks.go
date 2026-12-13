@@ -20,9 +20,10 @@ const (
 	setAppID      = "bank.appId"
 	setRedirect   = "bank.redirect"
 	setAuthState  = "bank.authState"
-	// DefaultRedirect is where the bank sends the browser after login. Nothing answers there: the user copies the
-	// address from the browser into the app.
-	DefaultRedirect = "https://localhost/skarbonkozaur"
+	// DefaultRedirect is where the bank sends the browser after login. Enable Banking takes only https addresses,
+	// so a page on ninozaur.com hands the reply on to skarbonkozaur://, which opens the app. If that fails, the page
+	// shows the address to paste into the app.
+	DefaultRedirect = "https://ninozaur.com/skarbonkozaur/callback"
 )
 
 // BankSetup is how far connecting to Enable Banking has got.

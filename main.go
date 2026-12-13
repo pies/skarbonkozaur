@@ -5,6 +5,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/diamondburned/gotk4-adwaita/pkg/adw"
 	"github.com/diamondburned/gotk4/pkg/gio/v2"
@@ -55,7 +56,7 @@ func main() {
 		}
 		return
 	}
-	app := adw.NewApplication("local.pies.Skarbonkozaur", gio.ApplicationDefaultFlags)
+	app := adw.NewApplication("local.pies.Skarbonkozaur", gio.ApplicationHandlesOpen)
 	var w *ui.Window
 	var b *budget.Budget
 	app.ConnectActivate(func() { // only in the first instance, others wake it up
@@ -67,6 +68,15 @@ func main() {
 			w = ui.New(app, b)
 		}
 		w.Present()
+	})
+	// skarbonkozaur://callback?code=...: a bank's reply after login, handed on by the page at the redirect address.
+	app.ConnectOpen(func(files []gio.Filer, _ string) {
+		app.Activate()
+		for _, f := range files {
+			if uri := f.URI(); strings.HasPrefix(uri, "skarbonkozaur:") {
+				w.FinishLogin(uri)
+			}
+		}
 	})
 	code := app.Run(os.Args)
 	if b != nil {
