@@ -63,21 +63,44 @@ func (w *Window) banksPage() gtk.Widgetter {
 	}
 
 	if accounts, _ := w.b.Accounts(); len(accounts) > 0 {
-		g := group("Konta")
-		g.SetDescription("Nazwij konta po swojemu: tak będą widoczne przy płatnościach.")
+		// One group per bank, banks in alphabetical order, each with its total in złoty.
+		byBank := map[string][]budget.Account{}
+		var names []string
 		for _, a := range accounts {
-			a := a
-			e := adw.NewEntryRow()
-			e.SetTitle(a.Bank + " · " + groups(a.IBAN) + " · " + payments(a.Payments))
-			e.SetText(a.Label)
-			e.SetShowApplyButton(true)
-			e.ConnectApply(func() { w.fail("Nie udało się zapisać", w.b.SetAccountLabel(a.UID, e.Text())) })
-			if a.Balance != nil {
-				e.AddSuffix(number(moneyIn(*a.Balance, a.Currency)))
+			if byBank[a.Bank] == nil {
+				names = append(names, a.Bank)
 			}
-			g.Add(e)
+			byBank[a.Bank] = append(byBank[a.Bank], a)
 		}
-		parts = append(parts, g)
+		slices.SortFunc(names, polish)
+		for i, name := range names {
+			g := group(name)
+			if i == 0 {
+				g.SetDescription("Nazwij konta po swojemu: tak będą widoczne przy płatnościach.")
+			}
+			var total int64
+			counted := false
+			for _, a := range byBank[name] {
+				a := a
+				e := adw.NewEntryRow()
+				e.SetTitle(groups(a.IBAN) + " · " + payments(a.Payments))
+				e.SetText(a.Label)
+				e.SetShowApplyButton(true)
+				e.ConnectApply(func() { w.fail("Nie udało się zapisać", w.b.SetAccountLabel(a.UID, e.Text())) })
+				if a.Balance != nil {
+					e.AddSuffix(number(moneyIn(*a.Balance, a.Currency)))
+					if a.Currency == "PLN" {
+						total += *a.Balance
+						counted = true
+					}
+				}
+				g.Add(e)
+			}
+			if counted && len(byBank[name]) > 1 {
+				g.SetHeaderSuffix(number(money(total), "dim-label"))
+			}
+			parts = append(parts, g)
+		}
 	}
 
 	if ready {
