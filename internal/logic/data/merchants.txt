@@ -1,0 +1,533 @@
+# Known payees (businesses), found in a payment's name or description.
+# Under a "# CATEGORY/PATH" heading (categories.txt): "How it's shown, other ways it's written", one payee per line.
+# Matching ignores case, Polish letters and punctuation; the longest match wins.
+# "+CATEGORY/PATH" at the end: what else it sells. The heading is where a payment goes when nothing says more.
+# "@subscription": payments are for a subscription. "@yearly" (or @monthly, @quarterly, @weekly): one paid that often, so one payment is enough to expect the next.
+
+# GROCERIES
+Biedronka, jeronimo martins, jmp biedronka, +HOUSEHOLD, +PERSONAL_CARE/COSMETICS, +KIDS/TOYS
+Lidl, lidl sp z o o, +SHOPPING/CLOTHES, +HOUSEHOLD, +KIDS/TOYS
+Kaufland, +SHOPPING/CLOTHES, +KIDS/TOYS, +HOUSEHOLD, +SHOPPING/ELECTRONICS, +PERSONAL_CARE/COSMETICS
+Auchan, +SHOPPING/CLOTHES, +KIDS/TOYS, +HOUSEHOLD, +SHOPPING/ELECTRONICS, +PERSONAL_CARE/COSMETICS
+Carrefour, carrefour express, carrefour market, +SHOPPING/CLOTHES, +KIDS/TOYS, +HOUSEHOLD, +SHOPPING/ELECTRONICS, +PERSONAL_CARE/COSMETICS
+Netto
+Aldi
+Dino, dino polska
+Stokrotka
+Polomarket, polo market
+Lewiatan
+Żabka, zabka, zabka polska
+Freshmarket, fresh market
+Intermarché, intermarche, +HOUSEHOLD
+E.Leclerc, eleclerc, leclerc, e leclerc, +SHOPPING/CLOTHES, +KIDS/TOYS, +HOUSEHOLD, +SHOPPING/ELECTRONICS, +PERSONAL_CARE/COSMETICS
+Selgros
+Makro, makro cash and carry
+Frisco, frisco pl
+Topaz
+Delikatesy Centrum, delikatesy centrum
+Groszek, sklep groszek
+Spar
+=Mila, sklep mila
+Społem, spolem
+Odido
+Piotr i Paweł, piotr i pawel
+Lisek, lisek app
+Glovo market
+Barbora
+Chata Polska, chata polska
+Eurocash, abc sklep
+Ślimak, slimak
+Duży Ben, duzy ben
+Polskie Delikatesy
+
+# EATING_OUT/CAFES
+Starbucks
+Costa Coffee, costa coffee
+Green Caffè Nero, green caffe nero, caffe nero
+Lody, lodziarnia
+Kawiarnia, cafe, caffe
+
+# EATING_OUT/DELIVERY
+Pyszne.pl, pyszne pl, pyszne
+Glovo
+Wolt
+Uber Eats, uber eats, ubereats
+Bolt Food, bolt food
+
+# EATING_OUT/FAST_FOOD
+McDonald's, mcdonalds, mc donalds, mcdonald s
+KFC
+Burger King
+Subway
+Pizza Hut, pizzahut
+Domino's, dominos, domino s
+Max Premium Burgers, max burgers
+North Fish, northfish
+Telepizza
+Bobby Burger
+Pasibus
+Thai Wok, thaiwok
+Kebab
+
+# EATING_OUT/RESTAURANTS
+Sphinx
+Restauracja, restaurant
+Bar mleczny, bar mleczny
+Pizzeria
+
+# HOUSING/ENERGY
+Tauron
+PGE, pge obrot, pge polska grupa energetyczna
+Enea
+Energa
+E.ON, eon polska, e on polska
+innogy
+PGNiG, pgnig obrot detaliczny, pgnig
+Veolia
+Fortum
+Polenergia
+
+# HOUSING/RENT
+Wspólnota mieszkaniowa, wspolnota mieszkaniowa, wspolnota
+Spółdzielnia mieszkaniowa, spoldzielnia mieszkaniowa
+Czynsz
+
+# HOUSING/WATER
+MPWiK, mpwik
+Wodociągi, wodociagi
+MPO
+
+# BILLS
+Orange, orange polska
+=Play, p4 sp z o o, play mobile
+=Plus, polkomtel, plus gsm
+T-Mobile, t mobile, tmobile
+Heyah
+Nju mobile, nju
+Virgin Mobile, virgin mobile
+UPC
+Vectra
+Netia
+Inea
+Multimedia Polska, multimedia polska
+Canal+, canal plus, canal+ polska
+Polsat Box, polsat box, cyfrowy polsat
+Toya
+
+# DIGITAL
+Apple, apple com bill, itunes, apple com, +DIGITAL/CLOUD, +ENTERTAINMENT/GAMES, +ENTERTAINMENT/MUSIC, @subscription
+Google, google play, google one, google storage, google payment, +DIGITAL/CLOUD, +ENTERTAINMENT/GAMES, @subscription
+Patreon, @subscription
+
+# DIGITAL/AI
+ChatGPT, openai, @subscription
+Anthropic, claude ai, @subscription
+
+# DIGITAL/CLOUD
+Dropbox, @subscription
+iCloud, icloud, @subscription
+
+# DIGITAL/SOFTWARE
+Microsoft, microsoft 365, xbox, msft, @subscription
+Adobe, @subscription
+
+# TRANSPORT/PARKING
+mobiletBilet, mobilet
+SkyCash, skycash
+Parking, parkowanie, strefa platnego parkowania
+mPay
+moBILET
+
+# TRANSPORT/PUBLIC
+PKP Intercity, pkp intercity, intercity
+Koleje Mazowieckie, koleje mazowieckie
+Polregio
+SKM, skm
+Koleje Śląskie, koleje slaskie
+Koleje Dolnośląskie, koleje dolnoslaskie
+Koleje Wielkopolskie, koleje wielkopolskie
+Łódzka Kolej Aglomeracyjna, lka
+PKP, pkp
+FlixBus, flixbus
+Polski Bus, polskibus
+jakdojade
+ZTM, ztm warszawa
+MPK, mpk
+ZTP
+Warszawski Transport Publiczny, wtp
+
+# TRANSPORT/SHARED
+Veturilo, nextbike
+Lime, lime ride
+Tier
+Dott
+Traficar
+Panek, panek carsharing
+4Mobility, 4mobility
+
+# TRANSPORT/TAXI
+Uber, uber bv, uber trip
+Bolt, bolt eu, bolt ride
+FREE NOW, free now, freenow, mytaxi
+iTaxi, itaxi
+
+# CAR
+Volkswagen Financial Services, vwfs
+
+# CAR/FUEL
+Orlen, pkn orlen, orlen stacja, +EATING_OUT/FAST_FOOD, +CAR/WASH
+BP, bp polska, stacja bp, bp europa, +EATING_OUT/CAFES
+Shell, shell polska, +EATING_OUT/CAFES
+Circle K, circle k, circlek, +EATING_OUT/CAFES
+Moya, moya stacja
+Amic, amic energy
+Lotos, lotos paliwa
+MOL
+Avia
+Huzar
+
+# CAR/SERVICE
+Norauto
+Feu Vert, feu vert
+Inter Cars, inter cars
+Vulco
+Oponeo
+
+# CAR/TOLLS
+Autostrada A2, autostrada wielkopolska
+e-TOLL, etoll, e toll
+
+# CAR/WASH
+Myjnia, myjnia samochodowa
+
+# HEALTH/DENTIST
+Dentysta, stomatolog, stomatologia
+
+# HEALTH/DOCTORS
+Medicover
+Lux Med, luxmed, lux med
+Enel-Med, enel med, enelmed
+Medicus
+Znany Lekarz, znanylekarz, docplanner
+
+# HEALTH/MEDICINE
+Apteka, apteka gemini, apteka dr max, dr max, apteka slimak
+Gemini, gemini apteka
+DOZ, apteki doz
+Ziko, ziko apteka
+Super-Pharm, super pharm, superpharm, +PERSONAL_CARE/COSMETICS
+
+# HEALTH/OPTICIAN
+Optyk, vision express, vision express polska, fielmann, apollo optyk
+
+# HEALTH/TESTS
+Diagnostyka
+Synevo
+Alab, alab laboratoria
+
+# PERSONAL_CARE
+Booksy, +PERSONAL_CARE/HAIR, +PERSONAL_CARE/BEAUTICIAN
+
+# PERSONAL_CARE/COSMETICS
+Rossmann, +HOUSEHOLD/CLEANING, +KIDS/BABY
+Hebe
+Douglas
+Sephora
+Notino
+Inglot
+Natura, drogerie natura
+
+# PERSONAL_CARE/HAIR
+Fryzjer, barber, barbershop, salon fryzjerski
+
+# SHOPPING
+Allegro Smart, allegro smart, @subscription
+Allegro, allegropay, allegro pay, allegro finance, allegro pl, allegro sp z o o, +SHOPPING/ELECTRONICS, +HOUSEHOLD, +SHOPPING/CLOTHES, +KIDS/TOYS
+Amazon, amazon eu, amazon pl, amzn, +ENTERTAINMENT/BOOKS, +SHOPPING/ELECTRONICS, +HOUSEHOLD, +KIDS/TOYS
+AliExpress, aliexpress, alipay
+Temu
+Działdowo
+Vinted
+OLX
+Action, A406, +HOUSEHOLD, +KIDS/TOYS
+TEDi, tedi
+Ceneo
+
+# SHOPPING/CLOTHES
+Shein
+Zalando
+Answear
+Modivo
+eobuwie, eobuwie pl, eobuwie com pl
+Puccini, puccini pl
+CCC
+Deichmann
+H&M, h m, hennes mauritz
+Zara
+Reserved
+Sinsay
+Cropp
+=House
+Mohito
+LPP
+Pepco, +HOUSEHOLD, +KIDS/TOYS
+Primark
+TK Maxx, tk maxx, tkmaxx
+Pull&Bear, pull bear
+Bershka
+Stradivarius
+Mango
+C&A, c a
+KiK, kik
+Half Price, halfprice
+Sizeer
+
+# SHOPPING/ELECTRONICS
+Media Expert, media expert, mediaexpert, +HOUSEHOLD/KITCHEN
+RTV Euro AGD, rtv euro agd, euro rtv agd, euro net, +HOUSEHOLD/KITCHEN
+Media Markt, mediamarkt, media markt, +HOUSEHOLD/KITCHEN
+x-kom, x kom, xkom
+Komputronik
+Morele, morele net
+
+# SHOPPING/JEWELLERY
+Apart
+W.Kruk, w kruk
+Pandora
+
+# HOUSEHOLD
+Dealz
+Flying Tiger, flying tiger
+
+# HOUSEHOLD/DIY
+Castorama, +HOUSEHOLD/GARDEN
+Leroy Merlin, leroy merlin, +HOUSEHOLD/GARDEN, +HOUSEHOLD/FURNITURE
+OBI, +HOUSEHOLD/GARDEN
+Bricomarché, bricomarche
+PSB Mrówka, psb mrowka, mrowka
+Jula
+Merkury Market, merkury market
+Bricoman
+
+# HOUSEHOLD/FURNITURE
+Bonami, bonami pl
+IKEA, +HOUSEHOLD/KITCHEN, +EATING_OUT/RESTAURANTS, +KIDS
+Jysk
+Agata, agata meble
+Black Red White, black red white, brw
+Komfort
+Home&You, home you, homeandyou
+Abra, abra meble
+
+# HOUSEHOLD/KITCHEN
+Cookidoo (Thermomix), cookidoo, vorwerk cookidoo, @yearly
+Duka
+
+# ENTERTAINMENT/BOOKS
+Tantis, tantis pl
+Tezeusz, tezeusz pl
+Empik, +KIDS/TOYS, +ENTERTAINMENT/MUSIC, +ENTERTAINMENT/GAMES, +SHOPPING/OFFICE
+Księgarnia, ksiegarnia, bookstore
+Matras, matras pl
+Świat Książki, swiat ksiazki
+Tania Książka, tania ksiazka
+
+# ENTERTAINMENT/BOOKS/AUDIOBOOKS
+Audible, @subscription
+Storytel, @subscription
+Audioteka, audioteka pl
+
+# ENTERTAINMENT/BOOKS/EBOOKS
+Legimi, @subscription
+Empik Go, empik go, @subscription
+Ebookpoint, ebookpoint pl, +ENTERTAINMENT/BOOKS/AUDIOBOOKS
+Publio, publio pl, +ENTERTAINMENT/BOOKS/AUDIOBOOKS
+Woblink, +ENTERTAINMENT/BOOKS/AUDIOBOOKS
+
+# ENTERTAINMENT/CINEMA
+Cinema City, cinema city
+Multikino
+Helios, kino helios
+Kino
+
+# ENTERTAINMENT/EVENTS
+Teatr
+eBilet, ebilet
+Going., going app, goingapp
+Ticketmaster
+Biletyna
+Empik Bilety, empik bilety
+
+# ENTERTAINMENT/GAMES
+Steam, steampowered, steam games
+PlayStation, playstation network, sony interactive
+Nintendo
+Epic Games, epic games
+GOG, gog com
+
+# ENTERTAINMENT/MUSIC
+Spotify, spotify ab, @subscription
+Tidal, @subscription
+
+# ENTERTAINMENT/OUTINGS
+Muzeum
+Kręgle, kregle
+Basen, aquapark, park wodny
+Energylandia
+Zoo
+
+# ENTERTAINMENT/SPORT
+Decathlon, +SHOPPING/CLOTHES
+Martes Sport, martes sport
+Sportisimo
+
+# ENTERTAINMENT/STREAMING
+Netflix, netflix com, @subscription
+YouTube Premium, youtube premium, youtube, @subscription
+Disney+, disney plus, disneyplus, disney, @subscription
+HBO Max, hbo max, max com, hbomax, @subscription
+Amazon Prime, amazon prime, prime video, amazon prime video, @subscription
+Player.pl, player pl, @subscription
+Twitch, @subscription
+SkyShowtime, skyshowtime, @subscription
+Viaplay, @subscription
+Polsat Box Go, polsat box go, @subscription
+CDA Premium, cda premium, @subscription
+
+# TRAVEL
+Expedia
+
+# TRAVEL/FLIGHTS
+Ryanair
+Wizz Air, wizz air, wizzair
+LOT, polskie linie lotnicze lot, lot polish airlines
+Lufthansa
+easyJet, easyjet
+eSky, esky
+Lotnisko, airport
+
+# TRAVEL/HOTELS
+Booking.com, booking com, booking
+Airbnb
+Hotels.com, hotels com
+Trivago
+Hotel
+Nocowanie, nocowanie pl
+
+# TRAVEL/TOURS
+Itaka
+Rainbow, rainbow tours
+TUI
+Coral Travel, coral travel
+Wakacje.pl, wakacje pl
+
+# KIDS/BABY
+Pampers
+Mamissima
+
+# KIDS/SCHOOL
+Żłobek, zlobek
+Przedszkole
+Szkoła, szkola
+
+# KIDS/TOYS
+Lego
+Smyk, +SHOPPING/CLOTHES, +KIDS/BABY
+Toys R Us, toys r us
+
+# PETS/SUPPLIES
+John Dog, johndog, john dog
+Zooplus
+Kakadu
+Maxi Zoo, maxi zoo, maxizoo
+Fera
+Animalia
+
+# PETS/VET
+Weterynarz, weterynaria, klinika weterynaryjna, gabinet weterynaryjny
+
+# EDUCATION/COURSES
+Udemy
+Coursera
+=Kurs, kursy
+
+# EDUCATION/LANGUAGES
+Duolingo
+Babbel
+Szkoła językowa, szkola jezykowa
+
+# EDUCATION/UNIVERSITY
+Uniwersytet, university
+Politechnika
+
+# GIFTS/CHARITY
+Pomagam, pomagam pl
+Zrzutka, zrzutka pl
+Siepomaga, siepomaga pl
+WOŚP, wosp, wielka orkiestra swiatecznej pomocy
+Caritas
+PCK
+UNICEF
+Patronite
+
+# GIFTS/FLOWERS
+Kwiaciarnia, florist, kwiaty
+Poczta Kwiatowa, poczta kwiatowa
+
+# INSURANCE
+Volkswagen Ubezpieczenia, ubezpieczenia vwsu
+Ubezpieczenie wypadkowe (NNW), ubezp nnw, ubezpieczenie nnw
+Ubezpieczenie spłaty karty, ubezpieczenie splaty karty, ubezpieczenie sp laty karty, ubezpieczenie sp laty
+PKO Życie, pko zycie
+PZU, pzu sa, pzu zycie
+Warta, ta u ir warta, warta sa
+Allianz
+Aviva
+Generali
+Ergo Hestia, ergo hestia, hestia
+Link4
+Compensa
+Uniqa
+Wiener
+Proama
+Benefia
+Nationale-Nederlanden, nationale nederlanden, nn zycie
+Axa
+Beesafe
+mtu24, mtu24 pl
+Rankomat
+
+# FEES_TAXES
+Urząd Miasta, urzad miasta, urzad gminy
+
+# FEES_TAXES/BANK
+Revolut Premium, revolut premium, @subscription
+Opłata za kartę, oplata za karte, obsluga karty opl, opl za wydanie karty
+Prowizja za niewykorzystany limit, prow od niewykorzystanego limitu, rozl oplat zawiesz
+Prowizja
+Opłata za prowadzenie rachunku, oplata za prowadzenie rachunku
+Opłata, oplata miesieczna
+Odsetki, kapitalizacja odsetek, rozl oproc ujemne, kor ub okr
+
+# FEES_TAXES/POST
+Poczta Polska, poczta polska
+InPost, inpost, paczkomaty
+DPD
+DHL
+GLS
+Orlen Paczka, orlen paczka
+
+# FEES_TAXES/TAXES
+Podatek od odsetek, podatek od odsetek
+ZUS, zaklad ubezpieczen spolecznych
+Urząd Skarbowy, urzad skarbowy, mikrorachunek podatkowy
+
+# OTHER
+# Payment services: the shop may be named in the payment's title.
+PayU, payu spolka akcyjna
+GoPay, gopay
+Przelewy24, paypro, dialcom24
+Autopay, blue media
+Tpay, krajowy integrator platnosci
+Paynow, melements
+PayPal

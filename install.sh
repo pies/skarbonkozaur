@@ -1,0 +1,25 @@
+#!/bin/sh
+# Build Skarbonkozaur (unless this is a downloaded build) and add it to the current user's apps.
+# It runs from this folder.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+data="${XDG_DATA_HOME:-$HOME/.local/share}"
+if [ -f "$here/main.go" ]; then
+  "$here/build.sh" -o "$here/skarbonkozaur" .
+fi
+mkdir -p "$data/applications" "$data/icons/hicolor/scalable/apps"
+cp "$here/data/local.pies.Skarbonkozaur.svg" "$data/icons/hicolor/scalable/apps/"
+cat > "$data/applications/local.pies.Skarbonkozaur.desktop" <<DESKTOP
+[Desktop Entry]
+Name=Skarbonkozaur
+Comment=Dokąd idą pieniądze: płatności z banków, kategorie, budżety
+Keywords=skarbonkozaur;budżet;wydatki;bank;budget;expenses;
+Exec="$here/skarbonkozaur"
+Icon=local.pies.Skarbonkozaur
+Type=Application
+Categories=GNOME;GTK;Office;Finance;
+StartupNotify=true
+DESKTOP
+gtk-update-icon-cache -f -t -q "$data/icons/hicolor" 2>/dev/null || true
+update-desktop-database -q "$data/applications" 2>/dev/null || true
+echo "Installed. Start Skarbonkozaur from the app grid."

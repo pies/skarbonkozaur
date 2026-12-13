@@ -1,0 +1,17 @@
+# Towns cut off from shop names in card payments (PKO writes them together: "GDANSKIKEA").
+Warszawa, Kraków, Łódź, Wrocław, Poznań, Gdańsk, Szczecin, Bydgoszcz, Lublin, Białystok, Katowice, Gdynia, Częstochowa, Radom, Toruń
+Sosnowiec, Rzeszów, Kielce, Gliwice, Olsztyn, Zabrze, Bielsko-Biała, Bytom, Zielona Góra, Rybnik, Ruda Śląska, Opole, Tychy
+Gorzów Wielkopolski, Dąbrowa Górnicza, Elbląg, Płock, Wałbrzych, Włocławek, Tarnów, Chorzów, Koszalin, Kalisz, Legnica, Grudziądz
+Jaworzno, Słupsk, Jastrzębie-Zdrój, Nowy Sącz, Jelenia Góra, Siedlce, Mysłowice, Konin, Piła, Piotrków Trybunalski, Lubin, Inowrocław
+Ostrów Wielkopolski, Suwałki, Stargard, Gniezno, Ostrowiec Świętokrzyski, Siemianowice Śląskie, Głogów, Pabianice, Leszno, Żory
+Zamość, Pruszków, Łomża, Ełk, Tarnowskie Góry, Tomaszów Mazowiecki, Chełm, Mielec, Kędzierzyn-Koźle, Przemyśl, Stalowa Wola, Tczew
+Biała Podlaska, Bełchatów, Świdnica, Będzin, Zgierz, Piekary Śląskie, Racibórz, Legionowo, Ostrołęka, Świętochłowice, Wejherowo
+Zawiercie, Starachowice, Skierniewice, Starogard Gdański, Puławy, Wodzisław Śląski, Tarnobrzeg, Rumia, Kołobrzeg, Krosno, Radomsko
+Skarżysko-Kamienna, Kutno, Otwock, Nysa, Ciechanów, Piaseczno, Sieradz, Zduńska Wola, Świnoujście, Żyrardów, Szczecinek, Świdnik
+Chojnice, Iława, Malbork, Ostróda, Sopot, Kwidzyn, Pruszcz Gdański, Pasłęk, Braniewo, Frombork, Tolkmicko, Krynica Morska, Sztutowo
+Stegna, Nowy Dwór Gdański, Nowy Dwór Mazowiecki, Morąg, Lidzbark Warmiński, Bartoszyce, Kętrzyn, Giżycko, Mrągowo, Mikołajki, Szczytno
+Nidzica, Działdowo, Mława, Dzierzgoń, Sztum, Prabuty, Zakopane, Karpacz, Szklarska Poręba, Wisła, Ustroń, Szczyrk, Władysławowo, Hel
+Jastarnia, Jurata, Łeba, Ustka, Darłowo, Mielno, Międzyzdroje, Rewal, Puck, Reda, Kartuzy, Kościerzyna, Bytów, Lębork, Jankowice
+Balice, Modlin, Marki, Ząbki, Janki, Żukowo, Kowale, Przejazdowo, Straszyn, Raszyn, Ożarów Mazowiecki
+Amsterdam, Berlin, Londyn, London, Paris, Praha, Wien, Dublin, Luxembourg, Billund, Copenhagen, Kobenhavn, Stockholm, Oslo, Istanbul
+Barcelona, Madrid, Roma, Milano, Venezia, Budapest, Bratislava, Vilnius, Riga, Tallinn, Hamburg, Muenchen, Koeln, Frankfurt, Dresden

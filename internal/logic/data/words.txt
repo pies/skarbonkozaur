@@ -1,0 +1,138 @@
+# Everyday words that tell what a payment is for, when the payee isn't a known one.
+# Looked for in the payee's name first, then in the transfer's title. "dental*" matches any ending.
+# GROCERIES
+rewe, migros, edeka, coop, spozyw*, art spoz, delikatesy, supermarket, market, piekarnia, piekarni*, cukiernia, warzywa, warzyw*, owoce, miesny, mieso, wedliny, rybny, sklep spozywczy, serowar*, masarnia, ryneczek
+# EATING_OUT
+pizza, pizzeria, pizzer*, amrest, automaty, restorans, bar, pub, catering, food, gastro*, naleśniki, smazalnia, thai, raststaette, rasthof, tank rast, obiad, jedzenie
+# EATING_OUT/CAFES
+cafe, caffe, coffee, kawiarnia, kawiarn*, lody, lodziarnia
+# EATING_OUT/FAST_FOOD
+dominospizza, fish and chips, kebab, burger, burgers
+# EATING_OUT/RESTAURANTS
+restaurac*, restaurant, sushi, bistro, steak, grill, gospoda, karczma, zajazd, pierogarnia, ramen
+# HOUSING/ENERGY
+energia elektryczna, gaz, cieplown*, ogrzewanie
+# HOUSING/RENT
+czynsz, wspolnota mieszkaniowa, spoldzielnia mieszkaniowa
+# HOUSING/WATER
+wodociag*, wodociagi, gospodarki nieczystosc*, nieczystosci, odpady, odpadami, smieci, szambo, kanalizac*
+# BILLS
+internet, telefon, telefony, telekom*, starlink, swiatlowod
+# DIGITAL
+subscription, abonament, patreon, substack
+# DIGITAL/AI
+openai
+# DIGITAL/SOFTWARE
+jetbrains, github
+# CAR
+leasing, volkswagen, skoda, toyota, motoryzac*, rejestracyjn*, zlomowan*, auto
+# CAR/FUEL
+esso, neste, stacja, paliw, paliwa, petrol
+# CAR/SERVICE
+auto serwis, autoserwis, car service, mechanik, wulkanizac*, opony, warsztat, lakiernik, przeglad
+# CAR/TOLLS
+autostrada, a4
+# CAR/WASH
+myjnia
+# TRANSPORT
+bilety, lotnisko
+# TRANSPORT/PARKING
+parking, parkomat
+# TRANSPORT/PUBLIC
+sbb, pkp, koleje, autobus*
+# TRANSPORT/TAXI
+taxi, taksowk*
+# HEALTH
+gabinet, praktyka, trychologii, orto*, zdrowie, zdrowia
+# HEALTH/DENTIST
+dental, dental*, dentist*, dentica, dentika, dentysta, stomatolog*, ortodon*
+# HEALTH/DOCTORS
+szpital, klinika, clinic, medical, medycz*, med, medica, przychodnia, lekarz, lekarsk*, fizjoterap*, rehabilit*, psycholog*, psychiatr*, terapia, terapeut*, dermatolog*, ginekolog*, pediatr*, doctor, physio*
+# HEALTH/MEDICINE
+apteka, apteki, aptek*, leki, lekow
+# HEALTH/OPTICIAN
+okulista, optyk, optyczn*
+# HEALTH/TESTS
+laborator*, badania
+# PERSONAL_CARE
+kosmet*, beauty, spa, masaz, uroda
+# PERSONAL_CARE/BEAUTICIAN
+pazurki, paznokcie, manicure, brwi, rzesy, salon urody, depilac*, nails, kosmetyczk*, beautician
+# PERSONAL_CARE/HAIR
+fryzjer*, barber*, hair, hairdresser
+# SHOPPING
+zamowienie, yatta, webshop, shop, optima, outlet, sklep, store, galeria, aliexpress
+# SHOPPING/CLOTHES
+guess, hm, obuwie, buty, odziez, moda, fashion, shoes, clothes, ubrania
+# SHOPPING/ELECTRONICS
+elektronika, komputer*, rtv, agd
+# SHOPPING/JEWELLERY
+jubiler*
+# HOUSEHOLD/CLEANING
+chemia, sprzatanie, cleaning, cleaner, sprzataczka
+# HOUSEHOLD/DIY
+budowlan*, hydraul*, elektryk, remont*, brama, bramy, okna, drzwi, stolarz, farby, narzedzia, plumber, electrician
+# HOUSEHOLD/FURNITURE
+meble, mebl*, tapicer*, dywany, oswietlenie
+# HOUSEHOLD/GARDEN
+ogrodnicz*, ogrod, garden, gardener, ogrodnik
+# HOUSEHOLD/KITCHEN
+kitchen, kuchnia, thermomix
+# ENTERTAINMENT/BOOKS
+ksiegarnie, ksiegarnia, ksiazki, ksiazka, book, books
+# ENTERTAINMENT/BOOKS/AUDIOBOOKS
+audioteka, audiobook*
+# ENTERTAINMENT/BOOKS/EBOOKS
+kindle, ebook*
+# ENTERTAINMENT/CINEMA
+kino, cinema
+# ENTERTAINMENT/EVENTS
+teatr*, koncert*, festiwal
+# ENTERTAINMENT/GAMES
+steamgames, steampowered, gry, games
+# ENTERTAINMENT/OUTINGS
+muzeum, museum, zoo, park rozrywki, legoland, basen, aquapark, bilet wstepu, kregle, bowling, sala zabaw, park wodny, parc, energylandia, palac
+# ENTERTAINMENT/SPORT
+silownia, fitness, sport*, rowery, stadnina, konie, tennis, tenis
+# TRAVEL/FLIGHTS
+airlines, airways, lot
+# TRAVEL/HOTELS
+novotel, hotel*, hostel, booking, airbnb, apartament*, nocleg*, pensjonat, camping, kemping, resort, villa, recepcja
+# TRAVEL/TOURS
+biuro podrozy, wakacje, wczasy
+# KIDS
+dzieci, dzieciec*, komunia
+# KIDS/ACTIVITIES
+kolonie, polkolonie, korepetycje, zajecia dodatkowe, tutor, tutoring
+# KIDS/SCHOOL
+szkolna, przedszkol*, zlobek, obiady, szkola, szkol, swietlica, wycieczka szkolna, rada rodzicow
+# KIDS/TOYS
+zabawki, toys, toy
+# PETS
+zoolog*, zwierzat, groomer
+# PETS/SUPPLIES
+karma
+# PETS/VET
+przychodnia weteryn*, gabinet weteryn*, lecznica zwierzat, lecznica weteryn*, weterynar*, vet
+# EDUCATION
+akademia, school, edu
+# EDUCATION/COURSES
+kurs, kursy, szkolenie, szkolenia
+# EDUCATION/UNIVERSITY
+czesne, merito, uniwersytet, uczelnia, studia
+# GIFTS
+prezent, prezenty
+# GIFTS/CHARITY
+fundacja, darowizna, stowarzyszenie, caritas, parafia, zrzutka, siepomaga, wosp
+# GIFTS/FLOWERS
+kwiaciarnia, kwiaty
+# INSURANCE
+ubezpiecz*, polisa, polisy, zycie, insurance, assicur*
+# LOANS
+raty, rata, kredyt, pozyczka, pozyczki, smartney, oney, santander consumer
+# FEES_TAXES
+urzad, gmina, wojt, starostwo, notariusz, notarial*, kancelaria, biuro rachunkow*, ksiegow*, mandat, oplata, oplaty, prowizja, sad rejonowy
+# FEES_TAXES/TAXES
+podatek, podatkowy, skarbowy
+# SAVINGS
+funduszy inwestyc*, fundusz, inwestyc*, ikze, ike, obligacje, lokata

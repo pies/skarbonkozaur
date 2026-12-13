@@ -1,0 +1,104 @@
+# The category tree, two spaces per level: ID | English | Polish. A category's full name is its path: ENTERTAINMENT/BOOKS/AUDIOBOOKS.
+# IDs are saved with payments, so they must not change.
+GROCERIES | Groceries | Zakupy spożywcze
+  PRODUCE | Fruit & veg | Owoce i warzywa
+  BAKERY | Bakery | Pieczywo
+  MEAT | Meat & deli | Mięso i wędliny
+  FISH | Fish & seafood | Ryby
+  DAIRY | Dairy & eggs | Nabiał i jajka
+  CHILLED | Chilled | Chłodzone
+  FROZEN | Frozen | Mrożonki
+  PANTRY | Pantry & tins | Spiżarnia i konserwy
+  SPICES | Spices & sauces | Przyprawy i sosy
+  BREAKFAST | Breakfast, coffee & tea | Śniadanie, kawa i herbata
+  SNACKS | Sweets & snacks | Słodycze i przekąski
+  DRINKS | Drinks | Napoje
+  ALCOHOL | Alcohol | Alkohol
+EATING_OUT | Eating out | Jedzenie na mieście
+  RESTAURANTS | Restaurants | Restauracje
+  FAST_FOOD | Fast food | Fast food
+  CAFES | Cafés & sweets | Kawiarnie i lodziarnie
+  DELIVERY | Delivery | Dostawa
+HOUSING | Housing & utilities | Mieszkanie i media
+  RENT | Rent & building fees | Czynsz i wspólnota
+  ENERGY | Electricity, gas & heating | Prąd, gaz i ogrzewanie
+  WATER | Water & waste | Woda i śmieci
+BILLS | Phone, internet & TV | Telefon, internet i TV
+DIGITAL | Apps & online services | Aplikacje i usługi online
+  CLOUD | Cloud storage | Dysk w chmurze
+  SOFTWARE | Software | Programy
+  AI | AI assistants | Asystenci AI
+TRANSPORT | Transport | Transport
+  PUBLIC | Trains & public transport | Pociągi i komunikacja
+  TAXI | Taxis | Taksówki
+  PARKING | Parking | Parkowanie
+  SHARED | Shared cars, bikes & scooters | Auta, rowery i hulajnogi na minuty
+CAR | Car | Samochód
+  FUEL | Fuel | Paliwo
+  SERVICE | Repairs & parts | Naprawy i części
+  TOLLS | Tolls | Opłaty drogowe
+  WASH | Car wash | Myjnia
+HEALTH | Health | Zdrowie
+  MEDICINE | Pharmacy | Apteka
+  DOCTORS | Doctors & clinics | Lekarze i przychodnie
+  DENTIST | Dentist | Dentysta
+  OPTICIAN | Glasses & contacts | Okulary i soczewki
+  TESTS | Lab tests | Badania
+PERSONAL_CARE | Beauty & care | Uroda i higiena
+  HAIR | Hairdresser | Fryzjer
+  BEAUTICIAN | Beautician | Kosmetyczka
+  COSMETICS | Cosmetics & hygiene | Kosmetyki i higiena
+SHOPPING | Shopping | Zakupy
+  CLOTHES | Clothes & shoes | Ubrania i buty
+  ELECTRONICS | Electronics | Elektronika
+  JEWELLERY | Jewellery | Biżuteria
+  OFFICE | Office supplies | Artykuły biurowe
+HOUSEHOLD | Home | Dom
+  KITCHEN | Kitchen | Kuchnia
+  FURNITURE | Furniture & decoration | Meble i wystrój
+  DIY | DIY & repairs | Remont i naprawy
+  GARDEN | Garden | Ogród
+  CLEANING | Cleaning | Chemia i sprzątanie
+ENTERTAINMENT | Entertainment | Rozrywka
+  BOOKS | Books | Książki
+    AUDIOBOOKS | Audiobooks | Audiobooki
+    EBOOKS | E-books | E-booki
+  STREAMING | Films & series | Filmy i seriale
+  MUSIC | Music | Muzyka
+  GAMES | Games | Gry
+  CINEMA | Cinema | Kino
+  EVENTS | Theatre & concerts | Teatr i koncerty
+  OUTINGS | Museums & outings | Muzea i wyjścia
+  SPORT | Sport & fitness | Sport i fitness
+TRAVEL | Travel | Podróże
+  HOTELS | Places to stay | Noclegi
+  FLIGHTS | Flights | Loty
+  TOURS | Holidays & tours | Wczasy i wycieczki
+KIDS | Kids | Dzieci
+  TOYS | Toys | Zabawki
+  BABY | Baby | Dla niemowląt
+  SCHOOL | School & childcare | Szkoła i przedszkole
+  ACTIVITIES | Activities & camps | Zajęcia i kolonie
+  POCKET_MONEY | Pocket money | Kieszonkowe
+PETS | Pets | Zwierzęta
+  SUPPLIES | Food & supplies | Karma i akcesoria
+  VET | Vet | Weterynarz
+EDUCATION | Education | Edukacja
+  COURSES | Courses | Kursy
+  LANGUAGES | Languages | Języki
+  UNIVERSITY | University | Studia
+GIFTS | Gifts & charity | Prezenty i darowizny
+  CHARITY | Charity | Darowizny
+  FLOWERS | Flowers | Kwiaty
+INSURANCE | Insurance | Ubezpieczenia
+FEES_TAXES | Fees & taxes | Opłaty i podatki
+  TAXES | Taxes & social insurance | Podatki i ZUS
+  BANK | Bank fees | Opłaty bankowe
+  POST | Post & parcels | Poczta i paczki
+CASH | Cash | Gotówka
+OTHER | Not sorted yet | Do posortowania
+INCOME | Income | Wpływy
+TRANSFERS | Own transfers | Przelewy własne
+LOANS | Loans and instalments | Kredyty i raty
+SAVINGS | Savings and investments | Oszczędności i inwestycje
+FAMILY | Family | Rodzina
