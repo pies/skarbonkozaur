@@ -38,9 +38,29 @@ func (b *Budget) AIModel() string {
 
 func (b *Budget) SetAIModel(m string) error { return b.setSetting("ai.model", m) }
 
+// AIVia is how Claude is asked: "code" (Claude Code on this computer, with the user's subscription) or "api" (an
+// API key). Claude Code when it is installed, unless the user chose the key.
+func (b *Budget) AIVia() string {
+	if v := b.setting("ai.via"); v == "api" || v == "code" {
+		return v
+	}
+	if ai.FindCode() != "" {
+		return "code"
+	}
+	return "api"
+}
+
+func (b *Budget) SetAIVia(v string) error { return b.setSetting("ai.via", v) }
+
 func (b *Budget) brain() ai.Brain {
 	if b.Brain != nil {
 		return b.Brain
+	}
+	// Not from tests (no data dir): they give their own Brain.
+	if b.AIVia() == "code" && b.dir != "" {
+		if p := ai.FindCode(); p != "" {
+			return &ai.Code{Path: p, Model: b.AIModel()}
+		}
 	}
 	if k := b.AIKey(); k != "" {
 		return ai.New(k, b.AIModel())

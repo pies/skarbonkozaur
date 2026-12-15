@@ -5,14 +5,17 @@ Running list of requested work. Requests that come in while another task is in p
 ## In progress
 
 ## To do
+- Add a coin to the app icon (the piggy bank).
 - Income is shown double in stats: some transfers between own accounts are counted as income.
 - Not ported yet from Clever Budget: places (OSM), importing the phone app's data, renaming products on receipts.
-- Try Claude with a real API key (ideas for products and payees, web search, account names).
+- Get the CEIDG key (Ustawienia → Rejestry firm → Jak zdobyć klucz CEIDG) and paste it in.
 - Publish the first places-pl.tsv.gz: push, then run the Places action once (until then the map has no data).
 - Try the shop logins for real: Lidl Plus, Moja Biedronka and Kaufland (the reply comes back through their apps'
   addresses), E.Leclerc and Allegro.
 
 ## Done
+- Claude through Claude Code (the user's subscription) when installed, an API key otherwise. Businesses looked up in
+  the VAT white list, KRS and CEIDG (free key; settings explain how to get it), their PKD code giving the category.
 - Businesses are recognised by themselves before sort-out: name and town from the payment, OpenStreetMap's businesses
   (downloaded monthly, searched offline), and Claude with web search, which may make a new category.
 - Claude: says what unknown products and payees are and picks categories (after each fetch, or on request in

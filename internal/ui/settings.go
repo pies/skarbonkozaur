@@ -74,16 +74,30 @@ func (w *Window) settings() {
 	if nOwn == 0 {
 		own.SetDescription("Nie masz jeszcze własnych kategorii. Utworzysz je, wpisując nową nazwę przy wyborze kategorii.")
 	}
-	w.dialog("Ustawienia", 640, look, w.claudeSettings(), w.mapSettings(), budgets, own)
+	w.dialog("Ustawienia", 640, look, w.claudeSettings(), w.registerSettings(), w.mapSettings(), budgets, own)
 }
 
 // claudeSettings: the user's own Anthropic API key, which model, and asking now.
 func (w *Window) claudeSettings() gtk.Widgetter {
 	g := group("Claude")
 	g.SetDescription("Claude rozpoznaje nieznane firmy (szuka ich też w internecie) i produkty z paragonów, wybiera im kategorie, " +
-		"w razie potrzeby nowe, i nazywa konta. Robi to sam przy każdym pobieraniu. Wysyłane są tylko nazwy firm i produktów, miasto i kod " +
-		"branży karty: bez kwot, dat, numerów kont, tytułów przelewów i nazwisk osób. Potrzebny jest własny klucz API z " +
-		"platform.claude.com (płatny za użycie).")
+		"w razie potrzeby nowe, i nazywa konta. Robi to sam przy każdym pobieraniu. Wysyłane są tylko nazwy firm i produktów, miasto, kod " +
+		"branży karty i wpis firmy w rejestrze: bez kwot, dat, numerów kont, tytułów przelewów i nazwisk osób.")
+	code := ai.FindCode()
+	via := []string{"code", "api"}
+	at := 0
+	if w.b.AIVia() == "api" {
+		at = 1
+	}
+	codeNote := "Twoja subskrypcja Claude, przez zainstalowany Claude Code"
+	if code == "" {
+		codeNote = "Nie znaleziono Claude Code (polecenie claude)"
+	}
+	how := choice("Przez", []string{"Claude Code", "Klucz API"}, at, func(i int) {
+		w.fail("Nie udało się zapisać", w.b.SetAIVia(via[i]))
+	})
+	how.SetSubtitle(codeNote + "; albo własny klucz API z platform.claude.com, płatny za użycie")
+	g.Add(how)
 	key := adw.NewPasswordEntryRow()
 	key.SetTitle("Klucz API")
 	key.SetText(w.b.AIKey())
@@ -94,7 +108,7 @@ func (w *Window) claudeSettings() gtk.Widgetter {
 		}
 	})
 	g.Add(key)
-	at := 0
+	at = 0
 	for i, m := range ai.Models {
 		if m == w.b.AIModel() {
 			at = i
@@ -145,4 +159,57 @@ func (w *Window) mapSettings() gtk.Widgetter {
 	home.ConnectApply(func() { w.fail("Nie udało się zapisać", w.b.SetHomeTown(home.Text())) })
 	g.Add(home)
 	return g
+}
+
+// registerSettings: Poland's business registers, and the CEIDG token, with how to get one.
+func (w *Window) registerSettings() gtk.Widgetter {
+	g := group("Rejestry firm")
+	g.SetDescription("Firmy, którym płacisz przelewem, są szukane po numerze ich konta na białej liście VAT, a to, czym się zajmują " +
+		"(kod PKD), w KRS albo CEIDG. Z kluczem CEIDG także firmy z płatności kartą, po nazwie i mieście. Wysyłany jest tylko numer konta " +
+		"firmy albo jej nazwa i miasto, nigdy konta i nazwiska osób.")
+	on := adw.NewSwitchRow()
+	on.SetTitle("Szukaj w rejestrach firm")
+	on.SetActive(w.b.RegistersOn())
+	on.NotifyProperty("active", func() { w.fail("Nie udało się zapisać", w.b.SetRegistersOn(on.Active())) })
+	g.Add(on)
+	token := adw.NewPasswordEntryRow()
+	token.SetTitle("Klucz API CEIDG (dane.biznes.gov.pl)")
+	token.SetText(w.b.CEIDGToken())
+	token.SetShowApplyButton(true)
+	token.ConnectApply(func() {
+		t := token.Text()
+		if t == "" {
+			w.fail("Nie udało się zapisać", w.b.SetCEIDGToken(""))
+			return
+		}
+		w.toast("Sprawdzam klucz…")
+		later(func() (struct{}, error) { return struct{}{}, w.b.CheckCEIDG(t) }, func(_ struct{}, err error) {
+			if w.fail("Klucz CEIDG nie działa", err) {
+				return
+			}
+			if !w.fail("Nie udało się zapisać", w.b.SetCEIDGToken(t)) {
+				w.toast("Klucz CEIDG działa, zapisano")
+			}
+		})
+	})
+	g.Add(token)
+	g.Add(link("Jak zdobyć klucz CEIDG", "Bezpłatnie, w kilka minut, z profilem zaufanym albo logowaniem przez bank", w.ceidgHelp))
+	return g
+}
+
+// ceidgHelp says how to get CEIDG's free API key.
+func (w *Window) ceidgHelp() {
+	g := group("")
+	g.SetDescription("Klucz do API Hurtowni danych CEIDG jest bezpłatny. Każdy może go dostać:\n\n" +
+		"1. Zaloguj się do Biznes.gov.pl (profil zaufany, e-dowód albo bank).\n" +
+		"2. Złóż wniosek „Hurtownia danych CEIDG i Biznes.gov.pl” (przycisk niżej) i zarejestruj się na dane.biznes.gov.pl.\n" +
+		"3. Klucz do API przyjdzie mailem. Wklej go w ustawieniach, w polu „Klucz API CEIDG”, i zatwierdź: aplikacja go sprawdzi.\n\n" +
+		"Bez klucza aplikacja i tak szuka firm na białej liście VAT i w KRS. Klucz dodaje jednoosobowe firmy (sklepy, salony, " +
+		"warsztaty), a takich jest najwięcej wśród płatności kartą.")
+	open := button("Złóż wniosek na Biznes.gov.pl", func() { w.launch("https://www.biznes.gov.pl/pl/e-uslugi/00_9999_00") }, "suggested-action", "pill")
+	open.SetHAlign(gtk.AlignCenter)
+	site := button("Otwórz dane.biznes.gov.pl", func() { w.launch("https://dane.biznes.gov.pl/pl/portal") }, "flat")
+	site.SetHAlign(gtk.AlignCenter)
+	d := w.dialog("Klucz CEIDG", 520, g, vbox(6, open, site))
+	d.SetContentHeight(480)
 }

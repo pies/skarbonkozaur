@@ -15,6 +15,7 @@ import (
 
 	"skarbonkozaur/internal/ai"
 	"skarbonkozaur/internal/places"
+	"skarbonkozaur/internal/registry"
 	"skarbonkozaur/internal/bank"
 	"skarbonkozaur/internal/logic"
 	"skarbonkozaur/internal/receipt"
@@ -36,6 +37,8 @@ type Budget struct {
 	ShopSender receipt.Sender
 	// Brain answers instead of Claude, in tests.
 	Brain ai.Brain
+	// Registers are the public business registers; tests give their own.
+	Registers *registry.Registers
 	// Places are the businesses on the map, loaded when first needed; tests give their own.
 	Places *places.Index
 

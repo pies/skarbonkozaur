@@ -123,6 +123,8 @@ var migrations = []string{
 	`-- Where an idea came from: "claude", or "map" (OpenStreetMap alone, without Claude). web: what a web search found.
 	ALTER TABLE idea ADD COLUMN source TEXT NOT NULL DEFAULT 'claude';
 	ALTER TABLE idea ADD COLUMN web TEXT NOT NULL DEFAULT '';`,
+	`-- Answers from the business registers, so the same thing isn't asked twice: "account|<number>", "name|<name>|<town>".
+	CREATE TABLE lookup (query TEXT PRIMARY KEY, answer TEXT NOT NULL, at INTEGER NOT NULL);`,
 }
 
 // DataDir is where Skarbonkozaur keeps its data: $XDG_DATA_HOME/skarbonkozaur.

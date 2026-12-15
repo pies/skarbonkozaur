@@ -10,10 +10,12 @@ import (
 	"skarbonkozaur/internal/ai"
 	"skarbonkozaur/internal/logic"
 	"skarbonkozaur/internal/places"
+	"skarbonkozaur/internal/registry"
 )
 
 // Businesses the app isn't sure of are recognised by themselves, before the user is asked: the name, town and card
-// code are read from the payment, the name is looked up on the map (OpenStreetMap) near where it was paid, and Claude,
+// code are read from the payment, the business is looked up in the public registers (by the account paid, or by name)
+// and on the map (OpenStreetMap) near where it was paid, and Claude,
 // when it has a key, searches the web and picks a category, or makes a new one. Only businesses: people's names are
 // never sent anywhere without the user asking.
 
@@ -135,7 +137,9 @@ func (b *Budget) Recognise() (int, error) {
 	var subjects []string
 	var things []ai.Unknown
 	var maps [][]places.Place
+	var firms []*registry.Firm
 	var errs []error
+	rs := &registerSearch{b: b, r: b.registers()}
 	for _, u := range list {
 		if u.Person || len(things) >= MaxRecognise {
 			continue
@@ -173,9 +177,17 @@ func (b *Budget) Recognise() (int, error) {
 			}
 			thing.Map = append(thing.Map, s)
 		}
+		firm, err := rs.find(p, name, town)
+		if err != nil {
+			errs = append(errs, err)
+		}
+		if firm != nil {
+			thing.Register = describe(firm)
+		}
 		subjects = append(subjects, subject)
 		things = append(things, thing)
 		maps = append(maps, found)
+		firms = append(firms, firm)
 	}
 	if len(things) == 0 {
 		return 0, errors.Join(errs...)
@@ -213,24 +225,31 @@ func (b *Budget) Recognise() (int, error) {
 			}
 		}
 	}
-	// Without Claude, or where it had no idea: what the map says, if it says it clearly.
-	var mapSubjects []string
-	var mapThings []ai.Unknown
-	var mapIdeas []*ai.Idea
-	for k := range things {
-		if got[k] || len(maps[k]) == 0 {
-			continue
+	// Without Claude, or where it had no idea: what the register says it officially does, or else what the map says,
+	// if it says it clearly.
+	for _, from := range []string{"register", "map"} {
+		var subs []string
+		var ts []ai.Unknown
+		var ideas []*ai.Idea
+		for k := range things {
+			if got[k] {
+				continue
+			}
+			var i *ai.Idea
+			if from == "register" {
+				i = registerIdea(firms[k])
+			} else {
+				i = mapIdea(maps[k])
+			}
+			if i != nil {
+				subs, ts, ideas = append(subs, subjects[k]), append(ts, things[k]), append(ideas, i)
+				got[k] = true
+			}
 		}
-		if i := mapIdea(maps[k]); i != nil {
-			mapSubjects = append(mapSubjects, subjects[k])
-			mapThings = append(mapThings, things[k])
-			mapIdeas = append(mapIdeas, i)
-			got[k] = true
-		}
-	}
-	if len(mapIdeas) > 0 {
-		if err := b.saveIdeasFrom("map", "payee", mapSubjects, mapThings, mapIdeas); err != nil {
-			return 0, err
+		if len(ideas) > 0 {
+			if err := b.saveIdeasFrom(from, "payee", subs, ts, ideas); err != nil {
+				return 0, err
+			}
 		}
 	}
 	found := 0
@@ -249,8 +268,20 @@ func (b *Budget) Recognise() (int, error) {
 	return found, errors.Join(errs...)
 }
 
+// registerIdea is what a register says a business does, when its kind says which category: sure, since it was found
+// by the account paid, or as the only one of its name in the town.
+func registerIdea(f *registry.Firm) *ai.Idea {
+	if f == nil || f.Category() == "" {
+		return nil
+	}
+	return &ai.Idea{Name: f.Name, What: "W rejestrze: " + describe(f), Sure: true, Options: []logic.Category{f.Category()}}
+}
+
 // mapIdea is what the map says a business is: sure when the nearest is surely it and every place found is the same kind.
 func mapIdea(found []places.Place) *ai.Idea {
+	if len(found) == 0 {
+		return nil
+	}
 	var options []logic.Category
 	for _, f := range found {
 		if f.Category != "" && !hasCategory(options, f.Category) {

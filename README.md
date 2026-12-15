@@ -41,11 +41,17 @@ are read from the payment and looked up among the businesses of Poland from Open
 The list of businesses is downloaded once a month (about 15 MB, made by `cmd/places` and the Places GitHub Action) and
 searched on the computer, so nothing is sent. Map data © OpenStreetMap contributors, under the ODbL.
 
-With a Claude API key (Ustawienia → Claude), Claude also searches the web for those businesses, says what they and
-unknown products on receipts are, and picks their categories, making a new one when none fits. It names bank
-accounts too. It is asked after each fetch, about new things only, or from "Zapytaj Claude'a" on a payee in Do
-posortowania. Only names, towns and card merchant codes are sent: no amounts, dates, account numbers, transfer titles or
-people's names.
+Businesses paid by transfer are also looked up in Poland's public registers: whose account it is on the VAT white
+list, and what the business officially does (its PKD code) in KRS, or in CEIDG for sole traders. With a free CEIDG key
+(Ustawienia → Rejestry firm shows how to get one) shops paid by card are found in CEIDG too, by name and town. Only a
+business's account number, or its name and town, is sent.
+
+Claude then searches the web for those businesses, says what they and unknown products on receipts are, and picks
+their categories, making a new one when none fits. It names bank accounts too. When Claude Code is installed, it is
+used, with your Claude subscription; otherwise an API key from platform.claude.com can be given (Ustawienia →
+Claude). It is asked after each fetch, about new things only, or from "Zapytaj Claude'a" on a payee in Do
+posortowania. Only names, towns, card merchant codes and register entries are sent: no amounts, dates, account
+numbers, transfer titles or people's names.
 
 From the command line:
 

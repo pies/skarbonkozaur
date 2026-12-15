@@ -132,7 +132,7 @@ func (w *Window) sortCard(u budget.Unsorted, left int) gtk.Widgetter {
 
 	if u.What != "" {
 		who := "Claude: "
-		if u.From == "map" {
+		if u.From != "claude" {
 			who = ""
 		}
 		said := wrapped(who+u.What, "dim-label")
